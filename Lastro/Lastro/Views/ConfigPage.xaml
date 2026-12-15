@@ -1,0 +1,74 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lastro.Views.ConfigPage"
+             Title="Configurações">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Border Style="{StaticResource Bloco}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Conta de operação" Style="{StaticResource Titulo}" />
+                    <Label Text="Capital inicial (R$)" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Cfg.CapitalInicial}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                    <Label Text="Capital exigido por contrato (R$)" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Cfg.CapitalPorContrato}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                    <Label Text="Valor do ponto por contrato (WIN = 0,20)" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Cfg.ValorPonto}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                    <Label Text="Taxas por contrato, por lado (R$)" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Cfg.CustoPorContrato}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                    <Label Text="Mês de início do controle" Style="{StaticResource Rotulo}" />
+                    <DatePicker Date="{Binding Cfg.DataInicio}" Format="MM/yyyy" TextColor="{StaticResource TextoPrincipal}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Border Style="{StaticResource Bloco}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Metas do operacional" Style="{StaticResource Titulo}" />
+                    <Label Text="Alvo por entrada" Style="{StaticResource Rotulo}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="30 pts" Command="{Binding DefinirAlvoCommand}" CommandParameter="30"
+                                BackgroundColor="{StaticResource Painel}" TextColor="{Binding Cor30}"
+                                BorderColor="{Binding Cor30}" BorderWidth="2" FontAttributes="Bold" />
+                        <Button Grid.Column="1" Text="50 pts" Command="{Binding DefinirAlvoCommand}" CommandParameter="50"
+                                BackgroundColor="{StaticResource Painel}" TextColor="{Binding Cor50}"
+                                BorderColor="{Binding Cor50}" BorderWidth="2" FontAttributes="Bold" />
+                    </Grid>
+                    <Label Text="{Binding AlvoTexto}" TextColor="{StaticResource TextoPrincipal}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Operações mín./dia" Style="{StaticResource Rotulo}" />
+                            <Entry Text="{Binding Cfg.OperacoesMinDia}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Operações máx./dia" Style="{StaticResource Rotulo}" />
+                            <Entry Text="{Binding Cfg.OperacoesMaxDia}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <Label Text="Pontos líquidos por dia usados na projeção (já descontando losses)" Style="{StaticResource Rotulo}" />
+                    <Entry Text="{Binding Cfg.PontosLiquidosDiaProjecao}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                </VerticalStackLayout>
+            </Border>
+
+            <Button Text="Salvar configurações" Command="{Binding SalvarCommand}"
+                    BackgroundColor="{StaticResource Latao}" TextColor="#1A1406" FontAttributes="Bold" />
+
+            <Border Style="{StaticResource Bloco}">
+                <VerticalStackLayout Spacing="6">
+                    <Label Text="Aporte ou retirada avulsa" Style="{StaticResource Titulo}" />
+                    <Label Text="Para dinheiro que entra ou sai da conta fora das operações e dos gastos fixos."
+                           Style="{StaticResource Rotulo}" />
+                    <Entry Placeholder="Valor (R$)" Text="{Binding ValorMov}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                    <Entry Placeholder="Descrição (opcional)" Text="{Binding DescMov}" Style="{StaticResource Campo}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <Button Text="Registrar aporte" Command="{Binding AporteCommand}"
+                                BackgroundColor="{StaticResource Ganho}" TextColor="#0B1F14" FontAttributes="Bold" />
+                        <Button Grid.Column="1" Text="Registrar retirada" Command="{Binding RetiradaCommand}"
+                                BackgroundColor="{StaticResource Perda}" TextColor="White" FontAttributes="Bold" />
+                    </Grid>
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

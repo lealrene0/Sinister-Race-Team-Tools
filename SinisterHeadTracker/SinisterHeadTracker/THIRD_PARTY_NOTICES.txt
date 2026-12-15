@@ -1,0 +1,34 @@
+SINISTER HEAD TRACKER - AVISOS DE TERCEIROS
+=============================================
+Uso interno da Sinister Race Team - sem fins comerciais e sem distribuição pública.
+
+MOTOR DE RASTREAMENTO: opentrack
+---------------------------------
+Este programa executa o opentrack (https://github.com/opentrack/opentrack),
+pacote portátil oficial 2026.1.0, SEM NENHUMA MODIFICAÇÃO, incluindo o
+NeuralNet Tracker e o filtro NaturalMovement. Ele fica na pasta
+opentrack\install junto com as licenças dos componentes que ele usa
+(Qt, OpenCV, ONNX Runtime etc.).
+
+  Copyright (c) 2012-2016 Stanislaw Halik, e outros contribuidores do
+  opentrack (ver AUTHORS.md do projeto original).
+
+  Permission to use, copy, modify, and/or distribute this software for any
+  purpose with or without fee is hereby granted, provided that the above
+  copyright notice and this permission notice appear in all copies.
+
+  THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+  IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+  FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT.
+
+O QUE O SINISTER HEAD TRACKER FAZ COM O OPENTRACK
+---------------------------------------------------
+  - escreve opções no perfil dele (ini\default.ini e globals.ini) usando os
+    mesmos recursos que a interface dele oferece (eixos desativados, detecção
+    de executável, atalho de centralizar);
+  - mostra a janela dele dentro da nossa no modo AJUSTE e a esconde no modo
+    normal;
+  - lê a pose publicada na memória FreeTrack ("FT_SharedMem"), no formato de
+    freetrackclient/fttypes.h do opentrack, só pra mostrar no nosso radar.
+Arquivos: Core/OpenTrackEmbedder.cs, Core/OpenTrackIni.cs,
+Core/FreeTrackSharedMemReader.cs, Core/HeadPoseGauge.cs, Core/AppSettings.cs.

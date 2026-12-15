@@ -1,0 +1,61 @@
+<Project Sdk="Microsoft.NET.Sdk">
+
+  <PropertyGroup>
+    <OutputType>WinExe</OutputType>
+    <TargetFramework>net8.0-windows</TargetFramework>
+    <Nullable>enable</Nullable>
+    <UseWindowsForms>true</UseWindowsForms>
+    <ImplicitUsings>enable</ImplicitUsings>
+    <AssemblyName>SinisterHeadTracker</AssemblyName>
+    <Product>Sinister Head Tracker</Product>
+    <Company>Sinister Race Team</Company>
+    <Version>1.0.0</Version>
+    <!-- ícone do .exe (Explorer, barra de tarefas, atalho) -->
+    <ApplicationIcon>Assets\Sinister.ico</ApplicationIcon>
+  </PropertyGroup>
+
+  <!-- ícone (janela/bandeja) e logo embutidos no .exe -->
+  <ItemGroup>
+    <EmbeddedResource Include="Assets\Sinister.ico" LogicalName="Sinister.ico" />
+    <EmbeddedResource Include="Assets\SinisterLogo.jpg" LogicalName="SinisterLogo.jpg" />
+  </ItemGroup>
+
+  <!-- Motores antigos (PFLD, NeuralNet em C#, DLL nativa C++) aposentados:
+       o motor agora é só o opentrack oficial. Os arquivos continuam na pasta
+       (pode apagar quando quiser), mas não entram mais na compilação. -->
+  <ItemGroup>
+    <Compile Remove="Core\CameraManager.cs" />
+    <Compile Remove="Core\FaceTracker.cs" />
+    <Compile Remove="Core\FreePIESender.cs" />
+    <Compile Remove="Core\FreeTrackNativeProvider.cs" />
+    <Compile Remove="Core\HeadPoseEstimator.cs" />
+    <Compile Remove="Core\LandmarkDetector.cs" />
+    <Compile Remove="Core\NativeNeuralNetTracker.cs" />
+    <Compile Remove="Core\NeuralNetHeadTracker.cs" />
+    <Compile Remove="Core\NeuralNetLocalizer.cs" />
+    <Compile Remove="Core\NeuralNetPoseEstimator.cs" />
+    <Compile Remove="Core\OneEuroFilter.cs" />
+    <Compile Remove="Core\PoseMath.cs" />
+    <Compile Remove="Core\UnscentedDeadzoneFilter.cs" />
+    <Compile Remove="Core\CameraFramePanel.cs" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <None Update="OPENTRACK_SETUP.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+    <None Update="THIRD_PARTY_NOTICES.txt">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+    </None>
+  </ItemGroup>
+
+  <!-- Copia a pasta opentrack\ inteira (o motor) pra saída e pra publicação,
+       preservando as subpastas. -->
+  <ItemGroup>
+    <None Include="opentrack\**\*.*" Condition="Exists('opentrack')">
+      <CopyToOutputDirectory>PreserveNewest</CopyToOutputDirectory>
+      <Link>opentrack\%(RecursiveDir)%(Filename)%(Extension)</Link>
+    </None>
+  </ItemGroup>
+
+</Project>

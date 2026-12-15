@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lastro.Views.OperarPage"
+             Title="Operar">
+    <Grid RowDefinitions="Auto,*" Padding="16" RowSpacing="12">
+        <VerticalStackLayout Spacing="12">
+
+            <Border Style="{StaticResource Bloco}" Stroke="{StaticResource Perda}" IsVisible="{Binding LossHoje}">
+                <Label Text="Teve loss hoje. Sua regra: parar e voltar no próximo pregão."
+                       TextColor="{StaticResource Perda}" FontAttributes="Bold" />
+            </Border>
+
+            <Border Style="{StaticResource Bloco}">
+                <Grid ColumnDefinitions="*,*" RowDefinitions="Auto,Auto,Auto,Auto,Auto" ColumnSpacing="12" RowSpacing="10">
+                    <VerticalStackLayout Grid.ColumnSpan="2">
+                        <Label Style="{StaticResource Rotulo}"
+                               Text="{Binding ContratosSugeridos, StringFormat='Sugerido pelo capital agora: {0} contratos'}" />
+                        <Label Text="{Binding AlvoTexto}" TextColor="{StaticResource Latao}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1">
+                        <Label Text="Contratos" Style="{StaticResource Rotulo}" />
+                        <Entry Text="{Binding Contratos}" Keyboard="Numeric" Style="{StaticResource Campo}" FontSize="22" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Row="1" Grid.Column="1">
+                        <Label Text="Pontos" Style="{StaticResource Rotulo}" />
+                        <Entry Text="{Binding Pontos}" Keyboard="Numeric" Style="{StaticResource Campo}" FontSize="22" />
+                    </VerticalStackLayout>
+                    <Button Grid.Row="2" Text="30 pts" Command="{Binding UsarPontosCommand}" CommandParameter="30"
+                            BackgroundColor="{StaticResource Linha}" TextColor="{StaticResource TextoPrincipal}" />
+                    <Button Grid.Row="2" Grid.Column="1" Text="50 pts" Command="{Binding UsarPontosCommand}" CommandParameter="50"
+                            BackgroundColor="{StaticResource Linha}" TextColor="{StaticResource TextoPrincipal}" />
+                    <Entry Grid.Row="3" Grid.ColumnSpan="2" Placeholder="Observação (opcional)"
+                           Text="{Binding Obs}" Style="{StaticResource Campo}" />
+                    <Button Grid.Row="4" Text="Registrar green" Command="{Binding GreenCommand}"
+                            BackgroundColor="{StaticResource Ganho}" TextColor="#0B1F14" FontAttributes="Bold" />
+                    <Button Grid.Row="4" Grid.Column="1" Text="Registrar loss" Command="{Binding LossCommand}"
+                            BackgroundColor="{StaticResource Perda}" TextColor="White" FontAttributes="Bold" />
+                </Grid>
+            </Border>
+
+            <Grid ColumnDefinitions="*,Auto">
+                <Label Text="{Binding ResumoHoje}" Style="{StaticResource Rotulo}" VerticalOptions="Center" />
+                <Label Grid.Column="1" Text="{Binding ResultadoHoje, StringFormat='{0:C}'}"
+                       TextColor="{Binding CorHoje}" FontAttributes="Bold" FontSize="18" />
+            </Grid>
+        </VerticalStackLayout>
+
+        <CollectionView Grid.Row="1" ItemsSource="{Binding Operacoes}">
+            <CollectionView.EmptyView>
+                <Label Text="Nenhuma operação hoje. Registre a primeira acima." Style="{StaticResource Rotulo}"
+                       HorizontalTextAlignment="Center" Margin="0,24" />
+            </CollectionView.EmptyView>
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <SwipeView>
+                        <SwipeView.RightItems>
+                            <SwipeItems>
+                                <SwipeItem Text="Excluir" BackgroundColor="{StaticResource Perda}" Command="{Binding ExcluirCommand}" />
+                            </SwipeItems>
+                        </SwipeView.RightItems>
+                        <Grid ColumnDefinitions="Auto,*,Auto" ColumnSpacing="12" Padding="4,12"
+                              BackgroundColor="{StaticResource Fundo}">
+                            <Label Text="{Binding Hora}" Style="{StaticResource Rotulo}" VerticalOptions="Center" />
+                            <Label Grid.Column="1" Text="{Binding Descricao}" TextColor="{StaticResource TextoPrincipal}"
+                                   VerticalOptions="Center" LineBreakMode="TailTruncation" />
+                            <Label Grid.Column="2" Text="{Binding Resultado, StringFormat='{0:C}'}"
+                                   TextColor="{Binding Cor}" FontAttributes="Bold" VerticalOptions="Center" />
+                        </Grid>
+                    </SwipeView>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+    </Grid>
+</ContentPage>

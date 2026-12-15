@@ -1,0 +1,486 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="DashSinisterApp.MainPage"
+             Shell.NavBarIsVisible="False"
+             BackgroundColor="#050505">
+
+    <Grid x:Name="MainContentGrid">
+        <Grid Padding="40,20,40,20">
+            <!-- ================= PÁGINA 1: DASHBOARD ================= -->
+            <Grid x:Name="PageDash" RowDefinitions="Auto, *" IsVisible="True">
+                <Grid Grid.Row="0" ColumnDefinitions="*, Auto" Padding="0,0,0,10">
+                    <BoxView Grid.ColumnSpan="2" HeightRequest="2" Color="#cc0000" VerticalOptions="End" />
+                    <Label Text="SINISTER DASHBOARD" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center">
+                        <Label.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnConectarManual_Tapped" />
+                        </Label.GestureRecognizers>
+                    </Label>
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="1*, 1.2*, 1*" ColumnSpacing="20" Margin="0,10,0,0">
+                    <!-- PAINEL ESQUERDO: COMBUSTÍVEL E TEMPOS -->
+                    <Border Grid.Column="0" Stroke="#550000" StrokeThickness="2" BackgroundColor="#0a0a0a" Padding="15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout Spacing="20" VerticalOptions="Center">
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="FUEL LEVEL" TextColor="#cccccc" FontSize="14" />
+                                <Label x:Name="LblFuel" Text="0.0 L" TextColor="White" FontSize="20" FontAttributes="Bold" Grid.Column="1" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="LAPS REM." TextColor="#ffcc00" FontSize="14" FontAttributes="Bold" />
+                                <Label x:Name="LblLapsRem" Text="--" TextColor="#ffcc00" FontSize="20" FontAttributes="Bold" Grid.Column="1" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="PIT FUEL" TextColor="#cccccc" FontSize="14" />
+                                <Label x:Name="LblPitFuel" Text="0.0 L" TextColor="White" FontSize="20" FontAttributes="Bold" Grid.Column="1" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="REP. OBRI." TextColor="#cccccc" FontSize="14" />
+                                <Label x:Name="LblRepObri" Text="0.0s" TextColor="White" FontSize="20" FontAttributes="Bold" Grid.Column="1" />
+                            </Grid>
+                            <Grid ColumnDefinitions="*,Auto">
+                                <Label Text="REP. OPC." TextColor="#cccccc" FontSize="14" />
+                                <Label x:Name="LblRepOpc" Text="0.0s" TextColor="White" FontSize="20" FontAttributes="Bold" Grid.Column="1" />
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- PAINEL CENTRAL: RPM, MARCHA, VELOCIDADE -->
+                    <Border Grid.Column="1" Stroke="#cc0000" StrokeThickness="2" BackgroundColor="#0a0a0a" Padding="15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="0">
+                            <HorizontalStackLayout Spacing="6" HorizontalOptions="Center" Margin="0,0,0,10">
+                                <BoxView x:Name="Led1" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led2" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led3" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led4" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led5" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led6" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led7" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led8" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led9" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                                <BoxView x:Name="Led10" WidthRequest="22" HeightRequest="22" Color="#111111" CornerRadius="4" />
+                            </HorizontalStackLayout>
+                            <Label Text="RPM" TextColor="#cccccc" FontSize="14" HorizontalOptions="Center" CharacterSpacing="2" />
+                            <Label x:Name="LblRpm" Text="0" TextColor="#ff3333" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,-5,0,0" />
+                            <Label x:Name="LblGear" Text="N" TextColor="White" FontSize="110" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,-20,0,0" />
+                            <Label x:Name="LblSpeed" Text="0" TextColor="#ff3333" FontSize="40" FontAttributes="Bold" HorizontalOptions="Center" Margin="0,-15,0,0" />
+                            <Label Text="SPEED (KM/H)" TextColor="#cccccc" FontSize="14" HorizontalOptions="Center" CharacterSpacing="2" />
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- PAINEL DIREITO: INCIDENTES E PNEUS -->
+                    <Border Grid.Column="2" Stroke="#550000" StrokeThickness="2" BackgroundColor="#0a0a0a" Padding="15">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <VerticalStackLayout VerticalOptions="Center" Spacing="10">
+                            <!-- MOSTRADOR DE INCIDENTES (SR) -->
+                            <HorizontalStackLayout HorizontalOptions="Center" Spacing="2" Margin="0,0,0,5">
+                                <Label Text="INC: " TextColor="#cccccc" FontSize="20" FontAttributes="Bold" />
+                                <Label x:Name="LblMyInc" Text="0x" TextColor="#00cc44" FontSize="20" FontAttributes="Bold" />
+                                <Label x:Name="LblIncWarnSeparator" Text=" / " TextColor="#cccccc" FontSize="20" FontAttributes="Bold" />
+                                <Label x:Name="LblIncWarn" Text="--x" TextColor="#ffcc00" FontSize="20" FontAttributes="Bold" />
+                                <Label Text=" / " TextColor="#cccccc" FontSize="20" FontAttributes="Bold" />
+                                <Label x:Name="LblIncDQ" Text="--x" TextColor="#ff3333" FontSize="20" FontAttributes="Bold" />
+                            </HorizontalStackLayout>
+
+                            <Label Text="TYRE DATA (BAR / °C)" TextColor="#cccccc" FontSize="14" HorizontalOptions="Center" />
+                            <Grid RowDefinitions="*,*" ColumnDefinitions="*,*" RowSpacing="10" ColumnSpacing="10">
+                                <Border Grid.Row="0" Grid.Column="0" BackgroundColor="#111111" Stroke="#440000" Padding="10">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="LF" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreLfPsi" Text="0.00" TextColor="#ff3333" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreLfTemp" Text="0°C" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Row="0" Grid.Column="1" BackgroundColor="#111111" Stroke="#440000" Padding="10">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="RF" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreRfPsi" Text="0.00" TextColor="#ff3333" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreRfTemp" Text="0°C" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#111111" Stroke="#440000" Padding="10">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="LR" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreLrPsi" Text="0.00" TextColor="#ff3333" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreLrTemp" Text="0°C" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                                <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#111111" Stroke="#440000" Padding="10">
+                                    <VerticalStackLayout HorizontalOptions="Center">
+                                        <Label Text="RR" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreRrPsi" Text="0.00" TextColor="#ff3333" FontSize="18" FontAttributes="Bold" HorizontalOptions="Center" />
+                                        <Label x:Name="LblTyreRrTemp" Text="0°C" TextColor="White" FontSize="14" HorizontalOptions="Center" />
+                                    </VerticalStackLayout>
+                                </Border>
+                            </Grid>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ================= PÁGINA 2: BUTTON BOX ================= -->
+            <Grid x:Name="PageButtonBox" RowDefinitions="Auto, *" IsVisible="False">
+                <Grid Grid.Row="0" Padding="0,0,0,10">
+                    <BoxView HeightRequest="2" Color="#cc0000" VerticalOptions="End" />
+                    <Label Text="BUTTON BOX" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" />
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="*,*,*,*" RowDefinitions="*,*,*" RowSpacing="10" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Border x:Name="BtnFlash" Grid.Row="0" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="FLASH"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label x:Name="IconFlash" Text="&#xE902;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="FLASH" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border x:Name="BtnWipers" Grid.Row="0" Grid.Column="1" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="WIPERS"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label x:Name="IconWipers" Text="&#xE903;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="WIPERS" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <!-- BOTÃO STARTER (COM TRAVA DE SEGURANÇA 3 SEGUNDOS) -->
+                    <Border x:Name="BtnStarter" Grid.Row="0" Grid.Column="2" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <!-- Pega os toques de Press e Release para a barra encher -->
+                            <PointerGestureRecognizer PointerPressed="BtnStarter_Pressed" PointerReleased="BtnStarter_Released" />
+                        </Border.GestureRecognizers>
+                        <Grid>
+                            <!-- Barra de Progresso Vermelha que crescerá na animação -->
+                            <BoxView x:Name="FillStarter" BackgroundColor="#cc0000" HorizontalOptions="Start" WidthRequest="0" />
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                <Label x:Name="IconStarter" Text="&#xE900;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                                <Label Text="STARTER" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <!-- BOTÃO IGNITION (COM TRAVA DE SEGURANÇA 3 SEGUNDOS) -->
+                    <Border x:Name="BtnIgnition" Grid.Row="0" Grid.Column="3" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <PointerGestureRecognizer PointerPressed="BtnIgnition_Pressed" PointerReleased="BtnIgnition_Released" />
+                        </Border.GestureRecognizers>
+                        <Grid>
+                            <!-- Barra de Progresso Vermelha que crescerá na animação -->
+                            <BoxView x:Name="FillIgnition" BackgroundColor="#cc0000" HorizontalOptions="Start" WidthRequest="0" />
+                            <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                                <Label x:Name="IconIgnition" Text="&#xE901;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                                <Label Text="IGNITION" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+
+                    <Border Grid.Row="1" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="TC_UP"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE904;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="TC +" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="1" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="TC_DOWN"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE904;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="TC -" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="2" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="ABS_UP"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE905;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="ABS +" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="1" Grid.Column="3" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="ABS_DOWN"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE905;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="ABS -" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+
+                    <Border x:Name="BtnTearOff" Grid.Row="2" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="TEAR_OFF"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE909;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="TEAR OFF" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="1" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="DASH_PAGE"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE907;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="DASH PAGE" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="2" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="BB_UP"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE906;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="BIAS +" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Row="2" Grid.Column="3" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="BB_DOWN"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xE906;" FontFamily="MDI" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="BIAS -" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+
+            <!-- ================= PÁGINA 3: PIT STOP AVANÇADO ================= -->
+            <Grid x:Name="PagePit" RowDefinitions="Auto, *, *, *" IsVisible="False">
+                <Grid Grid.Row="0" ColumnDefinitions="*,*,Auto" Padding="0,0,0,5">
+                    <BoxView Grid.ColumnSpan="3" HeightRequest="2" Color="#cc0000" VerticalOptions="End" />
+                    <Label Text="PIT WALL" TextColor="White" FontSize="20" FontAttributes="Bold" VerticalOptions="Center" Grid.Column="0" />
+                    <HorizontalStackLayout Grid.Column="1" Spacing="20" HorizontalOptions="Center" VerticalOptions="Center">
+                        <VerticalStackLayout>
+                            <Label Text="LIMITE (KM/H)" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="LblPitLimit" Text="0.0" TextColor="#ffcc00" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                        <VerticalStackLayout>
+                            <Label Text="VELOCIDADE" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center"/>
+                            <Label x:Name="LblPitSpeedDisplay" Text="0.0" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </HorizontalStackLayout>
+                    <Label x:Name="LblPenalty" Text="NO PENALTY" TextColor="#00cc44" FontSize="18" FontAttributes="Bold" VerticalOptions="Center" Grid.Column="2" />
+                </Grid>
+
+                <Grid Grid.Row="1" ColumnDefinitions="Auto, *" ColumnSpacing="15" Margin="0,10,0,0">
+                    <Border x:Name="BorderPitLimiter" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="3" WidthRequest="200">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_LIMITER"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xf017;" FontFamily="FASolid" FontSize="35" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="PIT LIMITER" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#111111" Stroke="#440000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Grid ColumnDefinitions="*,*,*" Padding="10">
+                            <VerticalStackLayout Grid.Column="0" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Label Text="&#xf52f;" FontFamily="FASolid" FontSize="22" TextColor="#cccccc" HorizontalOptions="Center"/>
+                                <Label Text="MÉDIA / VOLTA" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center"/>
+                                <Label x:Name="LblFuelPerLap" Text="0.0 L" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="1" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Label Text="&#xf044;" FontFamily="FASolid" FontSize="22" TextColor="#3399ff" HorizontalOptions="Center"/>
+                                <Label Text="SELECIONADO" TextColor="#cccccc" FontSize="12" HorizontalOptions="Center"/>
+                                <Label x:Name="LblSelectedPitFuel" Text="0.0 L" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                            <VerticalStackLayout Grid.Column="2" HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                                <Label Text="&#xf11e;" FontFamily="FASolid" FontSize="22" TextColor="#00cc44" HorizontalOptions="Center"/>
+                                <Label Text="COMB. FIM (+1 V)" TextColor="#00cc44" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                                <Label x:Name="LblFuelToFinish" Text="0.0 L" TextColor="White" FontSize="22" FontAttributes="Bold" HorizontalOptions="Center"/>
+                            </VerticalStackLayout>
+                        </Grid>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="2" ColumnDefinitions="*,*,*" ColumnSpacing="15" Margin="0,10,0,0">
+                    <Border x:Name="BtnTiresToggle" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="TOGGLE_TIRES"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label x:Name="IconTires" Text="&#xE90A;" FontFamily="MDI" FontSize="35" TextColor="White" HorizontalOptions="Center"/>
+                            <Label x:Name="LblTiresStatus" Text="TROCAR 4 PNEUS" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border x:Name="BtnCompoundToggle" Grid.Column="1" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="TOGGLE_COMPOUND"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label x:Name="IconCompound" Text="&#xE908;" FontFamily="MDI" FontSize="35" TextColor="#ffcc00" HorizontalOptions="Center"/>
+                            <Label x:Name="LblCompound" Text="PNEU SLICK (SECO)" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border x:Name="BtnFastRepair" Grid.Column="2" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_FAST_REPAIR"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="5">
+                            <Label Text="&#xf52b;" FontFamily="FASolid" FontSize="30" TextColor="White" HorizontalOptions="Center"/>
+                            <Label Text="FAST REPAIR" TextColor="White" FontSize="14" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+
+                <Grid Grid.Row="3" ColumnDefinitions="*,*,*,*" ColumnSpacing="10" Margin="0,10,0,0">
+                    <Border x:Name="BtnAutoFuel" Grid.Column="0" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_AUTO_FUEL_TOGGLE"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                            <Label Text="&#xf0d0;" FontFamily="FASolid" FontSize="22" TextColor="White" HorizontalOptions="Center"/>
+                            <Label x:Name="LblAutoFuel" Text="AUTO (OFF)" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="1" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_CLEAR_FUEL"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                            <Label Text="&#xf05e;" FontFamily="FASolid" FontSize="22" TextColor="#ff3333" HorizontalOptions="Center"/>
+                            <Label Text="SEM COMB." TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="2" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_FUEL_ADD_LAP"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                            <Label Text="&#xf067;" FontFamily="FASolid" FontSize="22" TextColor="#3399ff" HorizontalOptions="Center"/>
+                            <Label Text="+1 VOLTA" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                    <Border Grid.Column="3" BackgroundColor="#0a0a0a" Stroke="#660000" StrokeThickness="2">
+                        <Border.StrokeShape>
+                            <RoundRectangle CornerRadius="6"/>
+                        </Border.StrokeShape>
+                        <Border.GestureRecognizers>
+                            <TapGestureRecognizer Tapped="BtnCommand_Tapped" CommandParameter="PIT_FUEL_SUB_LAP"/>
+                        </Border.GestureRecognizers>
+                        <VerticalStackLayout HorizontalOptions="Center" VerticalOptions="Center" Spacing="2">
+                            <Label Text="&#xf068;" FontFamily="FASolid" FontSize="22" TextColor="#ff3333" HorizontalOptions="Center"/>
+                            <Label Text="-1 VOLTA" TextColor="White" FontSize="12" FontAttributes="Bold" HorizontalOptions="Center"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </Grid>
+            </Grid>
+        </Grid>
+
+        <!-- CAMADA 2: SETAS -->
+        <Border HorizontalOptions="Start" VerticalOptions="Fill" WidthRequest="40" BackgroundColor="Transparent" StrokeThickness="0">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="BtnPrevPage_Tapped" />
+            </Border.GestureRecognizers>
+            <Label Text="&#10094;" TextColor="#44ffffff" FontSize="40" VerticalOptions="Center" HorizontalOptions="Center" />
+        </Border>
+        <Border HorizontalOptions="End" VerticalOptions="Fill" WidthRequest="40" BackgroundColor="Transparent" StrokeThickness="0">
+            <Border.GestureRecognizers>
+                <TapGestureRecognizer Tapped="BtnNextPage_Tapped" />
+            </Border.GestureRecognizers>
+            <Label Text="&#10095;" TextColor="#44ffffff" FontSize="40" VerticalOptions="Center" HorizontalOptions="Center" />
+        </Border>
+
+        <!-- CAMADA 3: BANDEIRAS -->
+        <Grid x:Name="FlagOverlay" BackgroundColor="Transparent" IsVisible="False">
+            <BoxView x:Name="FlagSolidBackground" Color="Black" />
+            <Grid x:Name="FlagStripedBackground" IsVisible="False" ColumnDefinitions="*,*,*,*,*,*,*,*,*">
+                <BoxView Grid.Column="0" Color="#cc0000" />
+                <BoxView Grid.Column="1" Color="#ffcc00" />
+                <BoxView Grid.Column="2" Color="#cc0000" />
+                <BoxView Grid.Column="3" Color="#ffcc00" />
+                <BoxView Grid.Column="4" Color="#cc0000" />
+                <BoxView Grid.Column="5" Color="#ffcc00" />
+                <BoxView Grid.Column="6" Color="#cc0000" />
+                <BoxView Grid.Column="7" Color="#ffcc00" />
+                <BoxView Grid.Column="8" Color="#cc0000" />
+            </Grid>
+            <Border x:Name="FlagMeatballCircle" BackgroundColor="#ff6600" WidthRequest="250" HeightRequest="250" HorizontalOptions="Center" VerticalOptions="Center" IsVisible="False" StrokeThickness="0">
+                <Border.StrokeShape>
+                    <RoundRectangle CornerRadius="125" />
+                </Border.StrokeShape>
+            </Border>
+            <Label x:Name="LblFlagText" Text="FLAG" TextColor="White" FontSize="60" FontAttributes="Bold" HorizontalOptions="Center" VerticalOptions="Center" HorizontalTextAlignment="Center">
+                <Label.Shadow>
+                    <Shadow Brush="Black" Offset="3,3" Radius="5" Opacity="0.9"/>
+                </Label.Shadow>
+            </Label>
+        </Grid>
+    </Grid>
+</ContentPage>

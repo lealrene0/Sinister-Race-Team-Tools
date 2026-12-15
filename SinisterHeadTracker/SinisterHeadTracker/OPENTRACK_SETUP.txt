@@ -1,0 +1,37 @@
+SINISTER HEAD TRACKER - COMO USAR
+===================================
+
+1. AO ABRIR O PROGRAMA - MODO AJUSTE
+   A janela do OpenTrack aparece dentro do nosso app, com a imagem da câmera.
+   - Posicione a câmera até o rosto ficar no centro do círculo, olhando reto
+     pra tela.
+   - Câmera errada ou imagem preta? Clique na ferramenta ao lado de
+     "NeuralNet Tracker" e escolha a webcam certa (fica salvo).
+   - Clique em SALVAR AJUSTE.
+   (Se não quiser que o ajuste abra sozinho, desmarque "Abrir ajuste da câmera
+   ao abrir o programa". Dá pra abrir quando quiser pelo botão AJUSTAR CÂMERA.)
+
+2. INICIAR
+   O OpenTrack roda escondido, o radar mostra pra onde você está olhando e a
+   visão vai pro iRacing. Olhe reto pra tela e use CENTRALIZAR quando quiser
+   recentrar.
+
+3. OPÇÕES DE EIXO
+   "Travar Eixo Vertical", "Travar Roll" e "Inverter" valem a partir do
+   próximo INICIAR. A posição da cabeça no cockpit fica sempre travada - só
+   olhar pros lados mexe a visão.
+
+OBSERVAÇÕES
+-----------
+- CENTRALIZAR aperta Ctrl+Shift+F12 pro OpenTrack (atalho alternativo dele).
+- Se houver outro OpenTrack aberto (de outra pasta), o app pede pra fechar -
+  dois ao mesmo tempo brigam pela câmera e pelo envio pro jogo.
+- Se o app fechar de forma inesperada, o Windows fecha o OpenTrack junto.
+- Nossas opções ficam em %AppData%\SinisterHeadTracker\settings.ini; as do
+  OpenTrack (câmera, filtro) ficam em opentrack\install\ini\default.ini.
+
+PRA QUEM COMPILA (DESENVOLVIMENTO)
+-----------------------------------
+A pasta "opentrack" (pacote portátil 2026.1.0 extraído, com
+opentrack\install\opentrack.exe) precisa estar dentro da pasta do projeto;
+o build copia ela pra saída sozinho.

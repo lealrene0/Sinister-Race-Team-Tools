@@ -1,0 +1,75 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lastro.Views.GastosPage"
+             Title="Gastos fixos">
+    <ScrollView>
+        <VerticalStackLayout Padding="16" Spacing="12">
+
+            <Border Style="{StaticResource Bloco}">
+                <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                    <VerticalStackLayout>
+                        <Label Text="Total do mês" Style="{StaticResource Rotulo}" />
+                        <Label Text="{Binding TotalMes, StringFormat='{0:C}'}" FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource TextoPrincipal}" />
+                    </VerticalStackLayout>
+                    <VerticalStackLayout Grid.Column="1">
+                        <Label Text="A pagar" Style="{StaticResource Rotulo}" />
+                        <Label Text="{Binding Pendente, StringFormat='{0:C}'}" FontSize="20" FontAttributes="Bold"
+                               TextColor="{StaticResource Latao}" />
+                    </VerticalStackLayout>
+                </Grid>
+            </Border>
+
+            <VerticalStackLayout BindableLayout.ItemsSource="{Binding Itens}" Spacing="8">
+                <BindableLayout.ItemTemplate>
+                    <DataTemplate>
+                        <Border Style="{StaticResource Bloco}" Padding="14,10">
+                            <Grid ColumnDefinitions="*,Auto,Auto" ColumnSpacing="8">
+                                <VerticalStackLayout VerticalOptions="Center">
+                                    <Label Text="{Binding Nome}" Style="{StaticResource Titulo}" FontSize="15" />
+                                    <Label Text="{Binding DataTexto}" Style="{StaticResource Rotulo}" />
+                                    <Label Text="{Binding Status}" TextColor="{Binding Cor}" FontSize="13" />
+                                </VerticalStackLayout>
+                                <Label Grid.Column="1" Text="{Binding Valor, StringFormat='{0:C}'}" VerticalOptions="Center"
+                                       TextColor="{StaticResource TextoPrincipal}" FontAttributes="Bold" />
+                                <VerticalStackLayout Grid.Column="2" Spacing="4" VerticalOptions="Center">
+                                    <Button Text="{Binding BotaoTexto}" Command="{Binding AlternarCommand}"
+                                            BackgroundColor="{StaticResource Linha}" TextColor="{StaticResource TextoPrincipal}"
+                                            Padding="12,4" HeightRequest="36" />
+                                    <Button Text="Remover" Command="{Binding EncerrarCommand}"
+                                            BackgroundColor="Transparent" TextColor="{StaticResource TextoApagado}"
+                                            Padding="12,0" HeightRequest="30" FontSize="12" />
+                                </VerticalStackLayout>
+                            </Grid>
+                        </Border>
+                    </DataTemplate>
+                </BindableLayout.ItemTemplate>
+            </VerticalStackLayout>
+
+            <Border Style="{StaticResource Bloco}">
+                <VerticalStackLayout Spacing="8">
+                    <Label Text="Novo gasto fixo" Style="{StaticResource Titulo}" />
+                    <Entry Placeholder="Nome" Text="{Binding NovoNome}" Style="{StaticResource Campo}" />
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Valor (R$)" Style="{StaticResource Rotulo}" />
+                            <Entry Text="{Binding NovoValor}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Dia do vencimento" Style="{StaticResource Rotulo}" />
+                            <Entry Text="{Binding NovoDia}" Keyboard="Numeric" Style="{StaticResource Campo}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                    <HorizontalStackLayout Spacing="8">
+                        <CheckBox IsChecked="{Binding NovoProximoMes}" Color="{StaticResource Latao}" />
+                        <Label Text="Começa no mês que vem" VerticalOptions="Center" TextColor="{StaticResource TextoPrincipal}" />
+                    </HorizontalStackLayout>
+                    <Button Text="Adicionar gasto" Command="{Binding AdicionarCommand}"
+                            BackgroundColor="{StaticResource Latao}" TextColor="#1A1406" FontAttributes="Bold" />
+                </VerticalStackLayout>
+            </Border>
+
+        </VerticalStackLayout>
+    </ScrollView>
+</ContentPage>

@@ -1,0 +1,14 @@
+{
+  "name": "compound-intraday",
+  "version": "2.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --test tests/*.test.mjs",
+    "start": "node scripts/serve.mjs",
+    "build:android-web": "node scripts/build-native-web.mjs"
+  },
+  "devDependencies": {
+    "esbuild": "0.25.12"
+  }
+}

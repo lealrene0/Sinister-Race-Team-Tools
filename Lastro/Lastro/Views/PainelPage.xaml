@@ -1,0 +1,72 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lastro.Views.PainelPage"
+             Title="Painel">
+    <RefreshView Command="{Binding CarregarCommand}" IsRefreshing="{Binding Ocupado}">
+        <ScrollView>
+            <VerticalStackLayout Padding="16" Spacing="12">
+
+                <Border Style="{StaticResource Bloco}" Stroke="{StaticResource Latao}">
+                    <Grid ColumnDefinitions="Auto,*" ColumnSpacing="16">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Contratos}" FontSize="56" FontAttributes="Bold"
+                                   TextColor="{StaticResource Latao}" HorizontalTextAlignment="Center" />
+                            <Label Text="contratos" Style="{StaticResource Rotulo}" HorizontalTextAlignment="Center" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1" VerticalOptions="Center" Spacing="4">
+                            <Label Text="Próxima operação" Style="{StaticResource Titulo}" />
+                            <Label Text="{Binding ContratosTexto}" Style="{StaticResource Rotulo}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+                <Border Style="{StaticResource Bloco}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Capital livre para operar" Style="{StaticResource Rotulo}" />
+                        <Label Text="{Binding SaldoLivre, StringFormat='{0:C}'}" Style="{StaticResource Numero}" />
+                        <Label Text="{Binding DetalheSaldo}" Style="{StaticResource Rotulo}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Bloco}">
+                    <VerticalStackLayout Spacing="8">
+                        <Label Text="{Binding EtapaNome}" Style="{StaticResource Titulo}" />
+                        <ProgressBar Progress="{Binding EtapaProgresso}" Style="{StaticResource Barra}" />
+                        <Label Text="{Binding EtapaTexto}" TextColor="{StaticResource TextoPrincipal}" />
+                        <Label Text="{Binding ProjecaoTexto}" Style="{StaticResource Rotulo}" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Bloco}">
+                    <VerticalStackLayout Spacing="4">
+                        <Label Text="Hoje" Style="{StaticResource Rotulo}" />
+                        <Label Text="{Binding ResultadoHoje, StringFormat='{0:C}'}" Style="{StaticResource Numero}"
+                               TextColor="{Binding CorHoje}" />
+                        <Label Text="{Binding OpsHojeTexto}" TextColor="{StaticResource TextoPrincipal}" />
+                        <Label Text="{Binding PontosHojeTexto}" Style="{StaticResource Rotulo}" />
+                        <Label IsVisible="{Binding LossHoje}" Margin="0,6,0,0"
+                               Text="Teve loss hoje. Sua regra: parar e voltar no próximo pregão."
+                               TextColor="{StaticResource Perda}" FontAttributes="Bold" />
+                    </VerticalStackLayout>
+                </Border>
+
+                <Border Style="{StaticResource Bloco}">
+                    <Grid ColumnDefinitions="*,*" ColumnSpacing="12">
+                        <VerticalStackLayout>
+                            <Label Text="Resultado do mês" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding ResultadoMes, StringFormat='{0:C}'}" FontSize="20"
+                                   FontAttributes="Bold" TextColor="{Binding CorMes}" />
+                        </VerticalStackLayout>
+                        <VerticalStackLayout Grid.Column="1">
+                            <Label Text="Gastos a pagar" Style="{StaticResource Rotulo}" />
+                            <Label Text="{Binding Pendentes, StringFormat='{0:C}'}" FontSize="20"
+                                   FontAttributes="Bold" TextColor="{StaticResource TextoPrincipal}" />
+                        </VerticalStackLayout>
+                    </Grid>
+                </Border>
+
+            </VerticalStackLayout>
+        </ScrollView>
+    </RefreshView>
+</ContentPage>

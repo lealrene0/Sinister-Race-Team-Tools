@@ -1,0 +1,58 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Application xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Lastro.App">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <ResourceDictionary Source="Resources/Styles/Colors.xaml" />
+                <ResourceDictionary Source="Resources/Styles/Styles.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Grafite de terminal, verde/vermelho de resultado, latão para metas -->
+            <Color x:Key="Fundo">#12161C</Color>
+            <Color x:Key="Painel">#1B212A</Color>
+            <Color x:Key="Linha">#2A323D</Color>
+            <Color x:Key="TextoPrincipal">#E6E9EF</Color>
+            <Color x:Key="TextoApagado">#8A93A3</Color>
+            <Color x:Key="Ganho">#2FBF71</Color>
+            <Color x:Key="Perda">#E5484D</Color>
+            <Color x:Key="Latao">#D4A24C</Color>
+
+            <Style TargetType="ContentPage" ApplyToDerivedTypes="True">
+                <Setter Property="BackgroundColor" Value="{StaticResource Fundo}" />
+            </Style>
+            <Style x:Key="Bloco" TargetType="Border">
+                <Setter Property="BackgroundColor" Value="{StaticResource Painel}" />
+                <Setter Property="Stroke" Value="{StaticResource Linha}" />
+                <Setter Property="StrokeThickness" Value="1" />
+                <Setter Property="StrokeShape" Value="RoundRectangle 6" />
+                <Setter Property="Padding" Value="16,14" />
+            </Style>
+            <Style x:Key="Rotulo" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextoApagado}" />
+                <Setter Property="FontSize" Value="13" />
+            </Style>
+            <Style x:Key="Titulo" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="FontSize" Value="17" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+            <Style x:Key="Numero" TargetType="Label">
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="FontSize" Value="30" />
+                <Setter Property="FontAttributes" Value="Bold" />
+            </Style>
+            <Style x:Key="Campo" TargetType="Entry">
+                <Setter Property="TextColor" Value="{StaticResource TextoPrincipal}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Fundo}" />
+                <Setter Property="PlaceholderColor" Value="{StaticResource TextoApagado}" />
+            </Style>
+            <Style x:Key="Barra" TargetType="ProgressBar">
+                <Setter Property="ProgressColor" Value="{StaticResource Latao}" />
+                <Setter Property="BackgroundColor" Value="{StaticResource Linha}" />
+                <Setter Property="HeightRequest" Value="8" />
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>

@@ -1,0 +1,4 @@
+<Solution>
+  <Project Path="DashSinister.Server/DashSinister.Server.csproj" />
+  <Project Path="DashSinister.Shared/DashSinister.Shared.csproj" />
+</Solution>

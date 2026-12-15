@@ -1,0 +1,53 @@
+MOBILEDESK 2.0 — APLICATIVO ANDROID NATIVO (JAVA)
+================================================
+
+Este pacote contém o PROJETO ANDROID NATIVO, NÃO um arquivo APK.
+A interface é construída com Views Java do Android, sem WebView, sem
+contas e sem bibliotecas ou serviços pagos.
+
+GERAR O APK (NO WINDOWS 11)
+1. Instale o Android Studio no computador.
+2. Descompacte o ZIP e abra a pasta android-native no Android Studio.
+3. Aguarde sincronizar com o Gradle e instalar Android SDK 35.
+   O app usa Android Gradle Plugin 8.7.3 e JDK 17.
+4. Selecione Build > Build Bundle(s) / APK(s) > Build APK(s).
+5. O APK de debug é criado em:
+   android-native/app/build/outputs/apk/debug/app-debug.apk
+6. Copie o APK para o telefone e instale-o. Se o Android solicitar,
+   autorize a instalação apenas para o gerenciador de arquivos escolhido.
+7. Abra MobileDesk, digite o IPv4 privado do PC e o PIN de seis dígitos.
+
+PARA COMPILAR COM GITHUB ACTIONS (OPCIONAL)
+Se publicar estes arquivos em um repositório particular no GitHub,
+o workflow .github/workflows/android-apk.yml compilará o APK após um push
+ou execução manual. O APK fica em Actions > Artifacts.
+
+REQUISITOS
+- Android 8.0 ou superior (API 26+)
+- Mesma rede Wi-Fi privada que o Windows
+- Servidor MobileDesk-Windows-11.exe em execução no PC, porta 8765
+
+CONTROLES
+- Mouse: arraste no touchpad, toque para clique, toque longo para
+  arrastar, dois dedos para scroll e toque de dois dedos para clique
+  direito, clique esquerdo/direito/central, duplo clique e hold manual.
+- Teclado nativo: letras, números, pontuação, teclas de navegação,
+  numpad, Ctrl/Alt/Shift/Win, teclas pressionáveis e soltas em jogos.
+- F1 a F12, atalhos Windows, combinações Ctrl+C, Ctrl+V etc.
+- Área de transferência Android para Windows, Unicode, modo Colar.
+- PC: abrir terminal, bloquear, desligar, reiniciar, cancelar.
+
+SEGURANÇA E LIMITAÇÕES
+A comunicação é HTTP sem criptografia (somente LAN doméstica confiável).
+Não encaminhe a porta 8765 na Internet. Ctrl+Alt+Del real é protegido
+pelo Windows. Jogos com anticheat podem não aceitar entrada simulada.
+
+ESTADO DE VALIDAÇÃO
+O projeto foi preparado em Java/Gradle, mas não foi possível gerar nem
+executar o APK neste ambiente: Android SDK/Gradle não estavam instalados.
+Não houve teste em telefone Android. O servidor Windows foi compilado.
+
+USO IMEDIATO SEM APK
+O servidor Windows também fornece a interface móvel pelo Chrome Android:
+http://IP_DO_PC:8765/
+No Chrome Android: menu > Adicionar à tela inicial.

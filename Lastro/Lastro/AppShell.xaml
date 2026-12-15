@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="UTF-8" ?>
+<Shell xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+       xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+       xmlns:v="clr-namespace:Lastro.Views"
+       x:Class="Lastro.AppShell"
+       Shell.BackgroundColor="#12161C"
+       Shell.ForegroundColor="#E6E9EF"
+       Shell.TitleColor="#E6E9EF"
+       Shell.TabBarBackgroundColor="#1B212A"
+       Shell.TabBarTitleColor="#D4A24C"
+       Shell.TabBarUnselectedColor="#8A93A3">
+    <TabBar>
+        <ShellContent Title="Painel" Route="painel" ContentTemplate="{DataTemplate v:PainelPage}" />
+        <ShellContent Title="Operar" Route="operar" ContentTemplate="{DataTemplate v:OperarPage}" />
+        <ShellContent Title="Gastos" Route="gastos" ContentTemplate="{DataTemplate v:GastosPage}" />
+        <ShellContent Title="Metas" Route="metas" ContentTemplate="{DataTemplate v:MetasPage}" />
+        <ShellContent Title="Config" Route="config" ContentTemplate="{DataTemplate v:ConfigPage}" />
+    </TabBar>
+</Shell>

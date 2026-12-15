@@ -1,0 +1,40 @@
+# Build
+bin/
+obj/
+publish/
+output/
+dist/
+build/
+out/
+
+# Node
+node_modules/
+*.log
+
+# Android
+*.apk
+*.aab
+*.idsig
+*.keystore
+*.jks
+local.properties
+.gradle/
+
+# Visual Studio / Rider
+.vs/
+.idea/
+*.user
+*.suo
+*.DotSettings.user
+
+# Instaladores gerados
+*.exe
+*.msi
+
+# Runtime de terceiros (opentrack) — baixe separado
+opentrack/install/
+
+# Sistema
+Thumbs.db
+desktop.ini
+.DS_Store

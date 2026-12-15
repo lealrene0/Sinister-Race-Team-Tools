@@ -1,0 +1,12 @@
+android/bin/
+android/obj/
+*.keystore
+*.jks
+*.apk
+!dist/CompoundIntraday.apk
+*.aab
+*.idsig
+*.tar.gz
+.openai/local/
+node_modules/
+android-native/build/
