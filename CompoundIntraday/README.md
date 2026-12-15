@@ -1,85 +1,87 @@
 # Compound Intraday
 
-App pessoal, em português, para registrar trades day trade e planejar o
-caminho até um objetivo de capital — com contas do mês, compras de equipamento
-e uma pausa programada no meio do caminho.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-Roda no Android (APK) e na web. Funciona offline, com dados locais, sem
-permissão de internet.
+Personal app, in Portuguese, to log day-trading trades and plan the path to a
+capital goal — with monthly bills, equipment purchases and a scheduled pause in
+the middle.
 
-## O que ele responde
+Runs on Android (APK) and on the web. Works offline, with local data, no internet
+permission.
 
-- Quanto eu tenho de capital operacional hoje?
-- Quantos contratos posso operar sem furar a regra?
-- Quanto já está comprometido com as contas do mês?
-- Quantos acertos faltam para chegar ao objetivo?
-- Esse equipamento cabe no plano, ou atrasa o capital?
+## The questions it answers
 
-## As abas
+- How much trading capital do I have today?
+- How many contracts can I trade without breaking the rule?
+- How much is already committed to this month's bills?
+- How many winning days are left before the goal?
+- Does this piece of equipment fit the plan, or does it delay the capital?
 
-| Aba | O que faz |
+## The tabs
+
+| Tab | What it does |
 |---|---|
-| **Carteira** | capital inicial, data-base, visão do dinheiro |
-| **Diário** | registro dia a dia: entradas, resultado, saldo do próximo pregão |
-| **Contas** | orçamento mês a mês, vencimento, provisão |
-| **Jornada** | simulação de 5 a 10 acertos/dia até cruzar o limiar |
-| **Objetivos** | seis ritmos × três estratégias para as compras |
-| **Livre** | capital operacional, reserva e dinheiro livre |
+| **Carteira** (wallet) | starting capital, base date, money overview |
+| **Diário** (journal) | day by day: entries, result, next session's balance |
+| **Contas** (bills) | month by month budget, due date, provision |
+| **Jornada** (journey) | simulation of 5 to 10 winning trades a day to the threshold |
+| **Objetivos** (goals) | six paces × three strategies for the purchases |
+| **Livre** (free money) | trading capital, reserve and free money |
 
-## As regras, em resumo
+## The rules, in short
 
-Estas são as premissas que o app aplica. Estão aqui porque número escondido em
-código não se audita:
+These are the premises the app applies. They are here because a number hidden in
+code cannot be audited:
 
-- **Margem modelada**: R$ 155 por contrato WIN; ganho líquido R$ 10 por
-  contrato a cada acerto de 50 pontos
-- **Lote** = máximo(0, piso(capital operacional ÷ 155)), recalculado antes de
-  cada operação. A reserva não compõe lote
-- **Diferenças** entre "saldo anterior + resultado" e o fechamento declarado
-  aparecem como ajuste — nunca viram lucro
-- **Fechamentos explicitamente declarados** não são alterados ao editar um dia
-  antigo
-- **Transferências internas** (separar para contas / devolver ao capital) não
-  criam lucro nem despesa
-- **Pagar conta** usa a reserva primeiro e o capital só para a diferença
-- **Dinheiro livre** = máximo(0, capital operacional − capital protegido −
-  contas sem reserva − compras pendentes)
-- **Campo vazio ≠ zero**: vazio significa não definido, zero significa sem
-  despesa. Nenhum valor é presumido ou repetido
-- **Horizonte** de até 260 pregões; Jornada e visão consolidada limitam a 400
-  contratos
+- **Modelled margin**: R$ 155 per WIN contract; net gain R$ 10 per contract on a
+  50-point win
+- **Lot size** = max(0, floor(trading capital ÷ 155)), recalculated before every
+  trade. The reserve does not count towards lot size
+- **Differences** between "previous balance + result" and the declared close
+  appear as an adjustment — they never become profit
+- **Explicitly declared closes** are not changed when you edit an old day
+- **Internal transfers** (set aside for bills / return to capital) create no
+  profit and no expense
+- **Paying a bill** uses the reserve first and the capital only for the
+  difference
+- **Free money** = max(0, trading capital − protected capital − bills without a
+  reserve − pending purchases)
+- **Empty field ≠ zero**: empty means undefined, zero means no expense. No value
+  is presumed or repeated
+- **Horizon** of up to 260 trading days; the journey and consolidated view cap
+  at 400 contracts
 
-### Objetivos
+### Goals
 
-Compara seis ritmos em três estratégias:
+Compares six paces across three strategies:
 
-1. manter pelo menos 3 contratos
-2. manter pelo menos 5 contratos
-3. equilibrado — preserva pelo menos 5 e 75% do lote anterior à compra
+1. keep at least 3 contracts
+2. keep at least 5 contracts
+3. balanced — preserves at least 5 and 75% of the lot before the purchase
 
-Ordem das compras no plano padrão: G29 R$ 1.300 → GPU R$ 1.500 →
-CPU R$ 1.300 → RAM DDR4 3200 R$ 1.700.
+Default purchase order: G29 R$ 1,300 → GPU R$ 1,500 → CPU R$ 1,300 →
+DDR4 3200 RAM R$ 1,700.
 
-### Pausa
+### Pause
 
-Padrão de 15/12/2026 a 15/01/2027, inclusiva. Durante a pausa o app **não
-simula operações**, mas mantém aportes e vencimentos. Todas as datas são
-ajustáveis.
+Default from 15/12/2026 to 15/01/2027, inclusive. During the pause the app
+**does not simulate trades**, but keeps deposits and due dates. All dates are
+adjustable.
 
-## Instalar
+## Install
 
-Instale o APK por cima da versão anterior para preservar o histórico — o pacote
-e o certificado são os mesmos. **Faça um backup JSON antes.** Android 7
-(API 24) ou posterior, APK universal.
+Install the APK over the previous version to preserve history — the package and
+certificate are the same. **Make a JSON backup first.** Android 7 (API 24) or
+newer, universal APK.
 
-## Rodar a versão web
+## Run the web version
 
 ```bash
 npm install
-npm start          # servidor local em scripts/serve.mjs
+npm start          # local server from scripts/serve.mjs
 ```
 
-## Testes
+## Tests
 
 ```bash
 npm test           # node --test tests/*.test.mjs
@@ -88,34 +90,34 @@ npm test           # node --test tests/*.test.mjs
 ## Build
 
 ```bash
-npm run build:android-web    # gera os arquivos locais do app Android
+npm run build:android-web    # generates the Android app's local files
 ```
 
-## Requisitos
+## Requirements
 
-- Node.js 20+ (para a versão web e os testes)
-- Android Studio com SDK 35 e JDK 17 (para o APK)
+- Node.js 20+ (for the web version and the tests)
+- Android Studio with SDK 35 and JDK 17 (for the APK)
 
-## Estrutura
+## Structure
 
 ```
 CompoundIntraday/
 ├── package.json          scripts: start, test, build:android-web
-├── README.md             este arquivo
-├── VERIFICACAO.md        checklist de conferência
+├── README.md             this file
+├── VERIFICACAO.md        verification checklist (Portuguese)
 ├── scripts/              serve.mjs, build-native-web.mjs
-├── tests/                testes em node:test
-├── android-native/       projeto Android nativo (Java)
-├── android/              recursos do app
-└── dist/                 saída do build (não versionado)
+├── tests/                tests with node:test
+├── android-native/       native Android project (Java)
+├── android/              app resources
+└── dist/                 build output (not versioned)
 ```
 
-## Aviso
+## Disclaimer
 
-Este é um app **pessoal de contabilidade e planejamento**. Ele não é
-recomendação de investimento, não prevê mercado e não garante resultado. Todos
-os números de simulação são projeções sob as premissas acima.
+This is a **personal bookkeeping and planning app**. It is not investment
+advice, it does not predict the market and it does not guarantee results. Every
+simulation figure is a projection under the premises above.
 
-## Licença
+## License
 
 MIT.

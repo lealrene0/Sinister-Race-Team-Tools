@@ -1,84 +1,87 @@
 # DashSinisterApp
 
-Painel de telemetria do iRacing no celular Android. Conecta por WebSocket ao
-[MeuDashboardSimRacing](../MeuDashboardSimRacing/) rodando no PC e mostra
-velocidade, RPM, marcha, bandeiras e LEDs de troca — com os botões que mexem
-no carro.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-## O que faz
+iRacing telemetry dashboard on an Android phone. It connects over WebSocket to
+[MeuDashboardSimRacing](../MeuDashboardSimRacing/) running on the PC and shows
+speed, RPM, gear, flags and shift lights — with the buttons that act on the car.
 
-- **LEDs de troca**: acendem progressivamente até o ponto de troca e piscam
-  depois dele (configurável em `Config.cs`: `MaxRpm 7200`, `ShiftPointRpm 6800`)
-- **Bandeiras**: piscam em `FlagBlinkIntervalMs` (400 ms)
-- **Pit**: segura a indicação por `PitSafetyHoldMs` (3 s) para não sumir rápido
-- **Watchdog**: se ficar 5 s sem pacote, tenta reconectar; se ficar 5 minutos
-  sem o servidor, avisa
-- **Anti burn-in**: desloca a imagem a cada 5 minutos (`PixelShiftIntervalMinutes`)
-- **Reconexão automática** a cada 500 ms
-- Entrada de IP do PC com prefixo `192.168.` já preenchido
+## What it does
 
-## Como funciona
+- **Shift lights**: light up progressively towards the shift point and blink
+  past it (configurable in `Config.cs`: `MaxRpm 7200`, `ShiftPointRpm 6800`)
+- **Flags**: blink at `FlagBlinkIntervalMs` (400 ms)
+- **Pit**: holds the indication for `PitSafetyHoldMs` (3 s) so it does not
+  vanish too quickly
+- **Watchdog**: after 5 s without a packet it tries to reconnect; after 5
+  minutes without the server it warns you
+- **Anti burn-in**: shifts the image every 5 minutes
+  (`PixelShiftIntervalMinutes`)
+- **Automatic reconnect** every 500 ms
+- PC IP field pre-filled with the `192.168.` prefix
+
+## How it works
 
 ```
 MeuDashboardSimRacing (PC)  ──WebSocket:8080──►  DashSinisterApp (Android)
                                                         │
-                        botões (pit, TC, ABS, freio) ───┘
-                                        volta como comando
+                        buttons (pit, TC, ABS, brake) ──┘
+                                        back as a command
 ```
 
-Os comandos e o formato dos dados vêm do projeto `DashSinister.Shared` do
-servidor — o contrato é um só.
+The commands and the data format come from the server's `DashSinister.Shared`
+project — there is only one contract.
 
-## Requisitos
+## Requirements
 
-- Android 8.0 (API 26) ou superior
-- .NET SDK 10 com workload MAUI para compilar
-- PC e celular na mesma rede Wi-Fi
-- Servidor `DashSinister.Server` rodando
+- Android 8.0 (API 26) or newer
+- .NET SDK 10 with the MAUI workload to build
+- PC and phone on the same Wi-Fi network
+- `DashSinister.Server` running
 
-## Compilar
+## Build
 
 ```bash
 dotnet build DashSinisterApp/DashSinisterApp.csproj -c Release -f net10.0-android
 ```
 
-O projeto está configurado **só para Android** — sem peso morto de iOS, Mac ou
-Windows. Para gerar o APK, use o Visual Studio ou:
+The project targets **Android only** — no dead weight from iOS, Mac or Windows.
+To produce the APK, use Visual Studio or:
 
 ```bash
 dotnet publish DashSinisterApp/DashSinisterApp.csproj -f net10.0-android -c Release
 ```
 
-## Configuração
+## Configuration
 
-Tudo em `Config.cs`, num só lugar:
+Everything is in `Config.cs`, in one place:
 
-| Constante | Padrão | O que é |
+| Constant | Default | Meaning |
 |---|---|---|
-| `MaxRpm` | 7200 | teto do conta-giros |
-| `ShiftPointRpm` | 6800 | ponto de troca |
-| `WebSocketPort` | 8080 | porta do servidor |
-| `LedBlinkIntervalMs` | 150 | pisca dos LEDs |
-| `FlagBlinkIntervalMs` | 400 | pisca das bandeiras |
-| `WatchdogIntervalSeconds` | 5 | intervalo do watchdog |
-| `WatchdogTimeoutMinutes` | 5 | tempo até avisar |
+| `MaxRpm` | 7200 | tachometer ceiling |
+| `ShiftPointRpm` | 6800 | shift point |
+| `WebSocketPort` | 8080 | server port |
+| `LedBlinkIntervalMs` | 150 | LED blink |
+| `FlagBlinkIntervalMs` | 400 | flag blink |
+| `WatchdogIntervalSeconds` | 5 | watchdog interval |
+| `WatchdogTimeoutMinutes` | 5 | time until it warns |
 | `PixelShiftIntervalMinutes` | 5 | anti burn-in |
-| `PitSafetyHoldMs` | 3000 | retenção da indicação de pit |
-| `ReconnectDelayMs` | 500 | espera antes de reconectar |
+| `PitSafetyHoldMs` | 3000 | pit indication hold |
+| `ReconnectDelayMs` | 500 | wait before reconnecting |
 
-## Estrutura
+## Structure
 
 ```
 DashSinisterApp/
 ├── DashSinisterApp.csproj
-├── Config.cs               todas as constantes num só lugar
-├── MainPage.xaml(.cs)      tela principal: telemetria, LEDs, botões
+├── Config.cs               every constant in one place
+├── MainPage.xaml(.cs)      main screen: telemetry, LEDs, buttons
 ├── App.xaml(.cs)
 ├── AppShell.xaml(.cs)
 ├── MauiProgram.cs
 └── Platforms/Android/      manifest, MainActivity, MainApplication
 ```
 
-## Licença
+## License
 
 MIT.

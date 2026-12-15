@@ -1,95 +1,97 @@
 # MeuDashboardSimRacing (Sinister Dashboard Server)
 
-Servidor de telemetria do iRacing. Lê os dados do simulador pela API do IRSDK,
-serve tudo por WebSocket e aceita comandos de volta — assim um celular ou
-tablet pode ser o painel do carro, e os botões do painel mexem no jogo.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-## Por que existe
+iRacing telemetry server. It reads the simulator through the IRSDK API, serves
+everything over WebSocket and accepts commands back — so a phone or tablet can
+be the car's dashboard, and the dashboard buttons act on the game.
 
-O iRacing mostra telemetria na tela do PC. Se você quer o painel no celular,
-num segundo monitor ou num tablet colado no volante, precisa de alguém lendo o
-IRSDK e publicando os dados. Esse alguém é este servidor.
+## Why it exists
 
-## Como funciona
+iRacing shows telemetry on the PC screen. If you want the dashboard on a phone,
+a second monitor or a tablet bolted to the wheel, something has to read the
+IRSDK and publish the data. That something is this server.
+
+## How it works
 
 ```
 iRacing  →  IRSDKSharper  →  TelemetriaSinister  →  WebSocket (Fleck)
                                                           ↓
-                                                    celular / tablet
+                                                   phone / tablet
                                                           ↓
-                                          comando de volta (pit, TC, ABS…)
+                                        command back (pit, TC, ABS…)
                                                           ↓
-                                              InputSimulator → teclado
+                                              InputSimulator → keyboard
 ```
 
-## O que faz
+## What it does
 
-- Lê a telemetria do iRacing em tempo real pelo IRSDK
-- Publica por WebSocket para vários clientes ao mesmo tempo
-  (`ConcurrentDictionary` de conexões)
-- Recebe comandos de volta e os traduz em teclas para o jogo
-- **Cálculo de combustível automático**: litros para o fim, margem de voltas
-  configurável, e preenchimento automático na parada
-- Interface própria com botões Iniciar/Parar e ícone na bandeja
+- Reads iRacing telemetry in real time through the IRSDK
+- Publishes over WebSocket to several clients at once
+  (`ConcurrentDictionary` of connections)
+- Receives commands back and turns them into keystrokes for the game
+- **Automatic fuel calculation**: litres to the end, configurable lap margin,
+  and automatic fill at the pit stop
+- Its own UI with Start/Stop buttons and a tray icon
 
-## Comandos aceitos
+## Accepted commands
 
-O contrato está em `DashSinister.Shared/Commands.cs` e é compartilhado entre
-servidor e cliente, então os dois nunca divergem.
+The contract lives in `DashSinister.Shared/Commands.cs` and is shared between
+server and client, so the two can never drift apart.
 
-| Grupo | Comandos |
+| Group | Commands |
 |---|---|
-| Luzes | `FLASH` |
-| Palhetas | `WIPERS` |
-| Ignição | `STARTER_DOWN`, `STARTER_UP`, `IGNITION_DOWN`, `IGNITION_UP` |
-| Ajudas | `TC_UP`, `TC_DOWN`, `ABS_UP`, `ABS_DOWN` |
-| Freio | `BB_UP`, `BB_DOWN` |
+| Lights | `FLASH` |
+| Wipers | `WIPERS` |
+| Ignition | `STARTER_DOWN`, `STARTER_UP`, `IGNITION_DOWN`, `IGNITION_UP` |
+| Aids | `TC_UP`, `TC_DOWN`, `ABS_UP`, `ABS_DOWN` |
+| Brake | `BB_UP`, `BB_DOWN` |
 | Pit | `PIT_LIMITER`, `PIT_FAST_REPAIR`, `PIT_AUTO_FUEL_TOGGLE`, `PIT_CLEAR_FUEL` |
-| Carro | `TEAR_OFF`, `DASH_PAGE`, `TOGGLE_TIRES`, `COMPOUND_SLICK`, `COMPOUND_WET` |
+| Car | `TEAR_OFF`, `DASH_PAGE`, `TOGGLE_TIRES`, `COMPOUND_SLICK`, `COMPOUND_WET` |
 
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64
 - [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download)
-- iRacing instalado (o IRSDK vem com o jogo)
-- Rede local — o celular precisa estar no mesmo Wi-Fi
+- iRacing installed (the IRSDK ships with the game)
+- Local network — the phone must be on the same Wi-Fi
 
-## Compilar
+## Build
 
 ```bash
 dotnet build DashSinister.Server/DashSinister.Server.csproj -c Release
 ```
 
-Instalador: Inno Setup com `DashSinisterServer_Setup.iss`.
+Installer: Inno Setup with `DashSinisterServer_Setup.iss`.
 
-## Estrutura
+## Structure
 
 ```
 MeuDashboardSimRacing/
 ├── DashSinister.Server/
-│   ├── Program.cs            entrada
-│   ├── ServidorUI.cs         janela, botões, bandeja
-│   ├── TelemetriaSinister.cs loop principal: IRSDK → WebSocket → comandos
-│   └── Config.cs             portas, margens, tempos
+│   ├── Program.cs            entry point
+│   ├── ServidorUI.cs         window, buttons, tray
+│   ├── TelemetriaSinister.cs main loop: IRSDK → WebSocket → commands
+│   └── Config.cs             ports, margins, timings
 ├── DashSinister.Shared/
-│   ├── Commands.cs           contrato dos comandos (fonte única)
-│   └── TelemetryData.cs      formato dos dados enviados
+│   ├── Commands.cs           command contract (single source)
+│   └── TelemetryData.cs      shape of the data sent
 └── DashSinisterServer_Setup.iss
 ```
 
-## Dependências
+## Dependencies
 
-| Pacote | Para quê |
+| Package | Purpose |
 |---|---|
-| `IRSDKSharper` 1.1.4 | leitura do IRSDK do iRacing |
-| `Fleck` 1.2.0 | servidor WebSocket |
-| `InputSimulator` 1.0.4 | enviar teclas ao jogo |
+| `IRSDKSharper` 1.1.4 | iRacing IRSDK reading |
+| `Fleck` 1.2.0 | WebSocket server |
+| `InputSimulator` 1.0.4 | send keystrokes to the game |
 
-## O cliente
+## The client
 
-O app Android que consome este servidor é o
-[DashSinisterApp](../DashSinisterApp/), na pasta ao lado.
+The Android app that consumes this server is
+[DashSinisterApp](../DashSinisterApp/), in the folder next door.
 
-## Licença
+## License
 
 MIT.

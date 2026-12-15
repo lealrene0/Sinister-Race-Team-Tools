@@ -1,45 +1,74 @@
-# Sinister Race Team — coleção de projetos
+# Sinister Race Team — tools for sim racing
 
-Conjunto de aplicativos desktop e Android feitos para sim racing (iRacing) e
-controle financeiro pessoal. Todos em C#, Java ou JavaScript, sem serviços pagos
-e sem contas obrigatórias.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-| Projeto | Plataforma | O que é |
+A collection of desktop and Android applications built for sim racing (iRacing)
+and personal financial control. All in C#, Java or JavaScript — no paid services,
+no mandatory accounts.
+
+| Project | Platform | What it is |
 |---|---|---|
-| [ApexFilter](ApexFilter/) | Windows (WinForms, .NET 10) | Filtro de curvas de volante via vJoy |
-| [SinisterHeadTracker](SinisterHeadTracker/) | Windows (.NET 8) | Head tracking por webcam para o iRacing |
-| [MeuDashboardSimRacing](MeuDashboardSimRacing/) | Windows (servidor) | Telemetria do iRacing por WebSocket |
-| [DashSinisterApp](DashSinisterApp/) | Android (MAUI) | Painel de telemetria no celular |
-| [SinisterSetupManager](SinisterSetupManager/) | Windows (.NET 8) | Organizador de setups do iRacing |
-| [Lastro](Lastro/) | Android (MAUI) | Controle de capital e metas de trading |
-| [CompoundIntraday](CompoundIntraday/) | Web + Android | Diário de trades e planejamento financeiro |
-| [android-native](android-native/) | Android (Java) | Cliente MobileDesk: controle do PC pelo celular |
+| [ApexFilter](ApexFilter/) | Windows (WinForms, .NET 10) | Steering wheel response filter through vJoy |
+| [SinisterHeadTracker](SinisterHeadTracker/) | Windows (.NET 8) | Webcam head tracking for iRacing |
+| [MeuDashboardSimRacing](MeuDashboardSimRacing/) | Windows (server) | iRacing telemetry over WebSocket |
+| [DashSinisterApp](DashSinisterApp/) | Android (MAUI) | Telemetry dashboard on the phone |
+| [SinisterSetupManager](SinisterSetupManager/) | Windows (.NET 8) | iRacing setup organiser |
+| [Lastro](Lastro/) | Android (MAUI) | Trading capital and goal tracking |
+| [CompoundIntraday](CompoundIntraday/) | Web + Android | Trade journal and financial planning |
+| [android-native](android-native/) | Android (Java) | MobileDesk: control the PC from the phone |
 
-## Como este repositório está organizado
+## How this repository is organised
 
-Cada pasta é um projeto **independente**: tem sua própria solução, seu próprio
-`README.md` e compila sozinha. Não há solução única na raiz de propósito — assim
-um projeto pode ser copiado para fora sem levar os outros.
+Each folder is an **independent project**: it has its own solution, its own
+README and builds on its own. There is deliberately no single solution at the
+root — that way a project can be copied out without dragging the others along.
 
-## Requisitos gerais
+Every project ships documentation in two languages:
 
-- **Windows**: .NET SDK 8 (a maioria) ou .NET SDK 10 (ApexFilter, Lastro, DashSinisterApp)
-- **Android**: Android Studio com SDK 35, JDK 17
+```
+<Project>/
+├── README.md         English
+└── README.pt-BR.md   Português
+```
+
+## How the pieces fit together
+
+Two of the projects are a pair and work best together:
+
+```
+iRacing  →  MeuDashboardSimRacing (PC)  ──WebSocket──►  DashSinisterApp (phone)
+                        ▲                                        │
+                        └────────── commands back ───────────────┘
+```
+
+`SinisterHeadTracker` and `ApexFilter` are independent tools that both plug into
+iRacing through the input layer.
+
+## General requirements
+
+- **Windows**: .NET SDK 8 (most projects) or .NET SDK 10 (ApexFilter, Lastro,
+  DashSinisterApp)
+- **Android**: Android Studio with SDK 35, JDK 17
 - **Web (CompoundIntraday)**: Node.js 20+
-- **Instaladores**: Inno Setup 6 (os arquivos `.iss` de cada projeto)
+- **Installers**: Inno Setup 6 (the `.iss` files in each project)
 
-## O que não está aqui
+## What is not here
 
-Binários compilados, instaladores, pastas `bin/`, `obj/`, `publish/`, `dist/`,
-`node_modules/` e o runtime do opentrack foram deixados de fora de propósito:
-são gerados pelo build. Para gerar, veja o README de cada projeto.
+Compiled binaries, installers, `bin/`, `obj/`, `publish/`, `dist/`,
+`node_modules/` and the opentrack runtime were deliberately left out: they are
+build output. To generate them, see each project's README.
 
-## Licença
+## Documentation
 
-MIT — veja [LICENSE.txt](LICENSE.txt). O runtime do opentrack, usado pelo
-SinisterHeadTracker, tem licença própria (ver `doc/3rdparty-notices` na
-distribuição oficial do opentrack).
+- [docs/](docs/) — build notes, package verification, and the original July 2026
+  Setup Manager README
 
-## Autor
+## License
+
+MIT — see [LICENSE.txt](LICENSE.txt). The opentrack runtime used by
+SinisterHeadTracker has its own license (see `doc/3rdparty-notices` in the
+official opentrack distribution).
+
+## Author
 
 Sinister Race Team / Rene Oliveira

@@ -1,82 +1,85 @@
 # Lastro
 
-App Android para controlar capital de operações day trade: quanto você tem,
-quantos contratos pode operar, quanto já saiu para as contas do mês e quanto
-falta para as metas de equipamento.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-Feito em .NET MAUI (net10.0-android), roda offline, sem conta e sem internet.
+Android app to manage trading capital: how much you have, how many contracts you
+can trade, how much has already gone to the month's bills, and how far you are
+from your equipment goals.
 
-## Por que "Lastro"
+Built with .NET MAUI (net10.0-android). Runs offline, no account, no internet.
 
-Lastro é o que dá sustento — o capital que segura a operação. O app existe para
-você saber, a qualquer momento, **quanto do seu saldo é realmente livre** e
-quanto já está comprometido com contas, reserva e metas.
+## Why "Lastro"
 
-## As cinco abas
+*Lastro* is ballast — what keeps a ship steady. In this app it is the capital
+that holds the operation up. The app exists so you know, at any moment, **how
+much of your balance is actually free** and how much is already committed to
+bills, reserve and goals.
 
-| Aba | O que faz |
+## The five tabs
+
+| Tab | What it does |
 |---|---|
-| **Painel** | visão consolidada: saldo, contratos, o que está comprometido |
-| **Operar** | registra o resultado do dia |
-| **Gastos** | contas do mês, pagas e a pagar |
-| **Metas** | quanto falta para cada equipamento |
-| **Config** | capital inicial, capital por contrato, taxas |
+| **Painel** (dashboard) | consolidated view: balance, contracts, what is committed |
+| **Operar** (trade) | records the day's result |
+| **Gastos** (expenses) | the month's bills, paid and to pay |
+| **Metas** (goals) | how far from each piece of equipment |
+| **Config** | starting capital, capital per contract, fees |
 
-## As regras de cálculo
+## The calculation rules
 
-Estas são as regras que o app aplica — escritas aqui para não ficarem
-escondidas no código:
+These are the rules the app applies — written down here so they are not hidden
+inside the code:
 
-- **Saldo** = capital inicial + resultado das operações + aportes − retiradas
-  (gastos pagos e compras)
-- **Gastos do mês ainda não pagos ficam reservados** e não contam para subir
-  contratos
-- **Contratos** = capital livre ÷ capital por contrato, limitado pelo teto da
-  etapa atual. Recalcula a cada operação registrada, então sobe no meio do dia
-- **Etapa de capital** fecha sozinha ao atingir o alvo
-- **Meta material** enche só com o que passa do capital da etapa anterior. Se
-  vier drawdown, a meta encolhe antes do capital de operação
-- Botão **Comprei** tira o valor do saldo
-- **Gastos com dia 30** vencem no último dia de fevereiro
+- **Balance** = starting capital + trading result + deposits − withdrawals
+  (paid bills and purchases)
+- **Unpaid bills of the month stay reserved** and do not count towards raising
+  contracts
+- **Contracts** = free capital ÷ capital per contract, capped by the current
+  stage ceiling. Recalculated on every recorded trade, so it can rise mid-day
+- A **capital stage** closes by itself when it hits its target
+- An **equipment goal** fills only with what exceeds the previous stage's
+  capital. If a drawdown comes, the goal shrinks before the trading capital
+- The **Comprei** (bought) button takes the value out of the balance
+- **Bills dated the 30th** fall due on the last day of February
 
-## Modelo de dados
+## Data model
 
-Em `Models/Entidades.cs`:
+In `Models/Entidades.cs`:
 
-| Entidade | O que é |
+| Entity | What it is |
 |---|---|
-| `Operacao` | um dia operado: resultado, data |
-| `GastoFixo` | uma conta recorrente: valor, dia de vencimento |
-| `Movimentacao` | aporte ou retirada |
-| `Etapa` | faixa de capital com seu teto de contratos |
-| `Config` | capital inicial, capital por contrato, taxas |
+| `Operacao` | one traded day: result, date |
+| `GastoFixo` | a recurring bill: amount, due day |
+| `Movimentacao` | a deposit or a withdrawal |
+| `Etapa` | a capital band with its contract ceiling |
+| `Config` | starting capital, capital per contract, fees |
 
-Banco local em `Data/AppDatabase.cs` (SQLite).
+Local database in `Data/AppDatabase.cs` (SQLite).
 
-## Primeiro uso
+## First run
 
-1. Aba **Config**: capital inicial, capital exigido por contrato, taxas
-2. Aba **Metas**: os valores reais dos equipamentos (ex.: G29, GPU)
-3. Aba **Gastos**: as contas do mês
-4. A partir daí, abra **Operar** todo dia e registre o resultado
+1. **Config** tab: starting capital, capital required per contract, fees
+2. **Metas** tab: the real value of each piece of equipment (e.g. G29, GPU)
+3. **Gastos** tab: the month's bills
+4. From then on, open **Operar** every day and record the result
 
-## Requisitos
+## Requirements
 
-- Android 8.0 (API 24) ou superior
-- .NET SDK 10 com workload MAUI
+- Android 8.0 (API 24) or newer
+- .NET SDK 10 with the MAUI workload
 
-## Compilar e rodar
+## Build and run
 
-Abra `Lastro.slnx` no Visual Studio, ou com o celular plugado (depuração USB
-ligada):
+Open `Lastro.slnx` in Visual Studio, or with the phone plugged in (USB debugging
+on):
 
 ```bash
 dotnet build Lastro/Lastro.csproj -t:Run -f net10.0-android
 ```
 
-Pacote: `com.reneleal.lastro`, versão 1.0, formato APK.
+Package: `com.reneleal.lastro`, version 1.0, APK format.
 
-## Estrutura
+## Structure
 
 ```
 Lastro/
@@ -84,19 +87,19 @@ Lastro/
 ├── App.xaml(.cs)
 ├── AppShell.xaml(.cs)
 ├── MauiProgram.cs
-├── Models/Entidades.cs     as 5 entidades
+├── Models/Entidades.cs     the 5 entities
 ├── Data/AppDatabase.cs     SQLite
-├── Services/GestaoService.cs   a lógica de cálculo
+├── Services/GestaoService.cs   the calculation logic
 ├── Views/
 │   ├── PainelPage.xaml
 │   ├── OperarPage.xaml
 │   ├── GastosPage.xaml
 │   ├── MetasPage.xaml
 │   └── ConfigPage.xaml
-├── ViewModels/             um por tela + Paleta.cs (cores)
+├── ViewModels/             one per screen + Paleta.cs (colours)
 └── Platforms/Android/
 ```
 
-## Licença
+## License
 
 MIT.

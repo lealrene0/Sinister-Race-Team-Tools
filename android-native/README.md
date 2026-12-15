@@ -1,77 +1,78 @@
-# MobileDesk — cliente Android
+# MobileDesk — Android client
 
-Transforma o celular em teclado, mouse e painel de controle do PC. Feito para
-jogar e trabalhar no Windows à distância, na mesma rede Wi-Fi, sem nuvem, sem
-conta e sem serviço pago.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-Este repositório é só o **cliente Android**. O servidor
-(`MobileDesk-Windows-11.exe`) roda no PC e escuta na porta 8765.
+Turns the phone into a keyboard, mouse and control panel for the PC. Built for
+gaming and working on Windows from a distance, on the same Wi-Fi network, with no
+cloud, no account and no paid service.
 
-## Como funciona
+This repository is only the **Android client**. The server
+(`MobileDesk-Windows-11.exe`) runs on the PC and listens on port 8765.
+
+## How it works
 
 ```
-Celular (este app)  ──HTTP──►  MobileDesk-Windows-11.exe  (PC, porta 8765)
+Phone (this app)  ──HTTP──►  MobileDesk-Windows-11.exe  (PC, port 8765)
    │                                    │
-   └── /api/pair      pareamento por PIN de 6 dígitos
-       /api/input     mouse e teclado
-       /api/clipboard área de transferência
-       /api/status    estado do PC
+   └── /api/pair      pairing by 6-digit PIN
+       /api/input     mouse and keyboard
+       /api/clipboard clipboard
+       /api/status    PC state
 ```
 
-A comunicação é **HTTP sem criptografia**, pensada para LAN doméstica
-confiável. Não encaminhe a porta 8765 para a internet.
+Communication is **plain HTTP**, meant for a trusted home LAN. Do not forward
+port 8765 to the internet.
 
-## O que o celular faz
+## What the phone does
 
 **Mouse**
-- arrastar no touchpad move o cursor
-- toque = clique
-- toque longo = arrastar
-- dois dedos = scroll
-- toque de dois dedos = clique direito
-- botões esquerdo / direito / central, duplo clique e hold manual
+- drag on the touchpad moves the cursor
+- tap = click
+- long press = drag
+- two fingers = scroll
+- two-finger tap = right click
+- left / right / middle buttons, double click and manual hold
 
-**Teclado**
-- letras, números, pontuação, teclas de navegação, numpad
+**Keyboard**
+- letters, numbers, punctuation, navigation keys, numpad
 - Ctrl / Alt / Shift / Win
-- F1 a F12 e atalhos do Windows
-- combinações (Ctrl+C, Ctrl+V…)
-- teclas pressionáveis e soltas — necessário em jogos
-- caracteres Unicode e modo Colar
+- F1 to F12 and Windows shortcuts
+- combinations (Ctrl+C, Ctrl+V…)
+- press-and-hold and release — required in games
+- Unicode characters and a Paste mode
 
-**Área de transferência**
-- envia texto do Android para o Windows
+**Clipboard**
+- sends text from Android to Windows
 
 **PC**
-- abrir terminal, bloquear, desligar, reiniciar, cancelar
+- open terminal, lock, shut down, restart, cancel
 
-## Como gerar o APK
+## How to build the APK
 
-Este repositório contém o **projeto**, não um APK pronto.
+This repository contains the **project**, not a ready-made APK.
 
-1. Instale o Android Studio
-2. Abra esta pasta no Android Studio
-3. Aguarde a sincronização do Gradle e a instalação do **Android SDK 35**
-   (o app usa Android Gradle Plugin 8.7.3 e JDK 17)
+1. Install Android Studio
+2. Open this folder in Android Studio
+3. Wait for the Gradle sync and the **Android SDK 35** install (the app uses
+   Android Gradle Plugin 8.7.3 and JDK 17)
 4. `Build → Build Bundle(s) / APK(s) → Build APK(s)`
-5. O APK de debug sai em
-   `app/build/outputs/apk/debug/app-debug.apk`
-6. Copie para o celular e instale. Se o Android pedir, autorize a instalação
-   apenas para o gerenciador de arquivos escolhido
-7. Abra o MobileDesk, digite o IPv4 privado do PC e o PIN de 6 dígitos
+5. The debug APK lands in `app/build/outputs/apk/debug/app-debug.apk`
+6. Copy it to the phone and install. If Android asks, allow installation for the
+   chosen file manager only
+7. Open MobileDesk, type the PC's private IPv4 address and the 6-digit PIN
 
-### Compilar pelo GitHub Actions
+### Build with GitHub Actions
 
-O workflow `.github/workflows/android-apk.yml` compila o APK a cada push ou
-execução manual. O artefato fica em **Actions → Artifacts**.
+The `.github/workflows/android-apk.yml` workflow builds the APK on every push or
+manual run. The artifact appears under **Actions → Artifacts**.
 
-## Requisitos
+## Requirements
 
-- Android 8.0 (API 26) ou superior
-- Mesma rede Wi-Fi privada que o PC
-- `MobileDesk-Windows-11.exe` rodando no PC, porta 8765
+- Android 8.0 (API 26) or newer
+- Same private Wi-Fi network as the PC
+- `MobileDesk-Windows-11.exe` running on the PC, port 8765
 
-## Estrutura
+## Structure
 
 ```
 android-native/
@@ -83,27 +84,27 @@ android-native/
 │   └── src/main/
 │       ├── AndroidManifest.xml
 │       ├── java/com/mobiledesk/remote/MainActivity.java
-│       └── res/                    ícones em todas as densidades
+│       └── res/                    icons in every density
 ├── .github/workflows/android-apk.yml
-├── LEIA-ME-ANDROID.txt             guia original, em português
+├── LEIA-ME-ANDROID.txt             original guide, in Portuguese
 └── LICENSE.txt                     MIT
 ```
 
-## Estado de validação — leia isto
+## Validation status — read this
 
-O projeto foi preparado em Java/Gradle, mas **o APK não foi gerado nem testado
-em um telefone Android** no ambiente onde foi escrito (não havia Android
-SDK/Gradle disponíveis). O servidor Windows foi compilado.
+The project was prepared in Java/Gradle, but **the APK was neither built nor
+tested on an Android phone** in the environment where it was written (no Android
+SDK/Gradle was available there). The Windows server was compiled.
 
-Ou seja: o código está completo e o caminho de build está descrito, mas a
-primeira compilação de verdade é a sua.
+In other words: the code is complete and the build path is described, but the
+first real build is yours.
 
-## Limitações conhecidas
+## Known limitations
 
-- HTTP sem criptografia — só para rede doméstica confiável
-- Ctrl+Alt+Del real é protegido pelo Windows e não pode ser simulado
-- Jogos com anticheat podem recusar entrada simulada
+- Plain HTTP — home network only
+- Real Ctrl+Alt+Del is protected by Windows and cannot be simulated
+- Games with anti-cheat may refuse simulated input
 
-## Licença
+## License
 
-MIT — veja [LICENSE.txt](LICENSE.txt).
+MIT — see [LICENSE.txt](LICENSE.txt).

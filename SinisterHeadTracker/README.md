@@ -1,93 +1,95 @@
 # Sinister Head Tracker
 
-Head tracking por webcam para simuladores. Rastreia a cabeça do piloto pela
-câmera e envia o resultado para o jogo como um dispositivo de track IR — sem
-usar LED, sem usar clipe refletivo, sem hardware extra além da webcam.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-Feito para o iRacing, compatível com qualquer jogo que aceite FreeTrack ou
-TrackIR via opentrack.
+Webcam head tracking for simulators. It tracks the driver's head with a camera
+and sends the result to the game as a track IR device — no LED clip, no
+reflective marker, nothing extra beyond the webcam.
 
-## Como funciona
+Built for iRacing, compatible with any game that accepts FreeTrack or TrackIR
+through opentrack.
+
+## How it works
 
 ```
 Webcam
-   ↓  captura
-Rastreamento facial (landmarks)
+   ↓  capture
+Face landmarks
    ↓
-Estimativa de pose (yaw / pitch / roll)
+Pose estimation (yaw / pitch / roll)
    ↓
-Suavização (One Euro Filter + deadzone)
+Smoothing (One Euro Filter + deadzone)
    ↓
 FreePIE / FreeTrack shared memory
    ↓
-opentrack  →  jogo
+opentrack  →  game
 ```
 
-O motor de rastreamento é o **opentrack oficial**, embarcado no app. Os motores
-antigos (PFLD, rede neural em C#, DLL nativa em C++) foram aposentados: os
-arquivos continuam no projeto por histórico, mas **não entram mais na
-compilação**.
+The tracking engine is the **official opentrack**, bundled with the app. The
+older engines (PFLD, a C# neural network, a native C++ DLL) were retired: the
+files are still in the project for history, but they **no longer take part in
+the build**.
 
-## O que faz
+## What it does
 
-- Rastreamento pela webcam, sem hardware dedicado
-- Estimativa de pose completa (yaw, pitch, roll) com `HeadPoseEstimator`
-- **One Euro Filter** e **Unscented Deadzone Filter** para tirar o tremor
-  sem adicionar lag
-- **Só ativa quando o iRacing está aberto** (`IRacingWatcher`) — não gasta CPU
-  fora da pista
-- Envio por **FreePIE** (`FreePIESender`) e por memória compartilhada
-  **FreeTrack** (`FreeTrackNativeProvider`)
-- Inicializa com o Windows (`WindowsStartup`)
-- Ícone na bandeja, minimiza sozinho
+- Webcam tracking, no dedicated hardware
+- Full pose estimation (yaw, pitch, roll) via `HeadPoseEstimator`
+- **One Euro Filter** and **Unscented Deadzone Filter** to remove jitter without
+  adding lag
+- **Only runs while iRacing is open** (`IRacingWatcher`) — no CPU wasted outside
+  the sim
+- Output through **FreePIE** (`FreePIESender`) and **FreeTrack** shared memory
+  (`FreeTrackNativeProvider`)
+- Starts with Windows (`WindowsStartup`)
+- Tray icon, minimises itself
 
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64
 - [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download)
-- Webcam (qualquer uma que o Windows reconheça)
-- [opentrack](https://github.com/opentrack/opentrack) para falar com o jogo
-- O jogo precisa aceitar track IR (iRacing aceita nativamente)
+- A webcam (any one Windows recognises)
+- [opentrack](https://github.com/opentrack/opentrack) to talk to the game
+- A game that accepts track IR (iRacing does natively)
 
-## Compilar
+## Build
 
 ```bash
 dotnet build SinisterHeadTracker/SinisterHeadTracker.csproj -c Release
 ```
 
-Instalador: Inno Setup com `Instalador.iss` ("Sinister Head Tracker").
-O `Publicar.bat` automatiza o publish e o empacotamento.
+Installer: Inno Setup with `Instalador.iss` ("Sinister Head Tracker").
+`Publicar.bat` automates publish and packaging.
 
-## Estrutura
+## Structure
 
 ```
 SinisterHeadTracker/
 ├── SinisterHeadTracker.csproj
-├── Program.cs              entrada
-├── MainForm.cs             janela principal
+├── Program.cs              entry point
+├── MainForm.cs             main window
 ├── Core/
-│   ├── CameraManager.cs            escolha e abertura da webcam
-│   ├── LandmarkDetector.cs         detecção de landmarks faciais
+│   ├── CameraManager.cs            webcam selection and opening
+│   ├── LandmarkDetector.cs         facial landmark detection
 │   ├── HeadPoseEstimator.cs        landmarks → yaw/pitch/roll
-│   ├── OneEuroFilter.cs            suavização
-│   ├── UnscentedDeadzoneFilter.cs  zona morta
-│   ├── FreePIESender.cs            envio por FreePIE
-│   ├── FreeTrackNativeProvider.cs  envio por memória compartilhada
-│   ├── IRacingWatcher.cs           detecta se o iRacing está aberto
-│   ├── OpenTrackEmbedder.cs        integração com o opentrack
-│   ├── OpenTrackIni.cs             leitura/escrita do .ini do opentrack
-│   ├── WindowsStartup.cs           iniciar com o Windows
-│   └── AppSettings.cs              persistência das preferências
-└── Assets/                 ícone e logo embutidos no .exe
+│   ├── OneEuroFilter.cs            smoothing
+│   ├── UnscentedDeadzoneFilter.cs  dead zone
+│   ├── FreePIESender.cs            FreePIE output
+│   ├── FreeTrackNativeProvider.cs  shared memory output
+│   ├── IRacingWatcher.cs           detects whether iRacing is running
+│   ├── OpenTrackEmbedder.cs        opentrack integration
+│   ├── OpenTrackIni.cs             reads/writes the opentrack .ini
+│   ├── WindowsStartup.cs           start with Windows
+│   └── AppSettings.cs              preference persistence
+└── Assets/                 icon and logo embedded in the .exe
 ```
 
-## Nota sobre o opentrack
+## A note on opentrack
 
-O runtime do opentrack **não está versionado aqui** (são ~295 MB de binários de
-terceiros). Para montar a distribuição, baixe o opentrack oficial e copie a
-pasta `install/` para `opentrack/install/`. Os avisos de licença de terceiros
-ficam em `opentrack/install/doc/3rdparty-notices`.
+The opentrack runtime is **not versioned here** (it is ~295 MB of third-party
+binaries). To assemble the distribution, download the official opentrack and
+copy its `install/` folder into `opentrack/install/`. Third-party license
+notices live in `opentrack/install/doc/3rdparty-notices`.
 
-## Licença
+## License
 
-MIT para o código deste projeto. O opentrack tem licença própria.
+MIT for this project's code. opentrack has its own license.

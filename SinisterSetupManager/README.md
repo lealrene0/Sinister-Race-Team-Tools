@@ -1,95 +1,96 @@
 # Sinister Setup Manager
 
-Organizador de setups do iRacing. Pega a pasta onde você despeja os downloads —
-zips, `.sto`, nomes bagunçados — identifica carro e pista de cada um, e
-organiza tudo em pastas limpas, com backup e histórico do que foi movido.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-## O problema que resolve
+iRacing setup organiser. It takes the folder where you dump your downloads —
+zips, `.sto` files, messy names — works out the car and track of each one, and
+files everything into clean folders, with backup and a history of what was moved.
 
-Setup baixado do Garage61, do Discord ou do fórum vem como
-`bmw_m4_gt3_spa_v3_HOTLAP_final(2).zip`. Depois de 200 arquivos, você não sabe
-mais o que é o quê. O Setup Manager lê o nome, o conteúdo do zip e a pasta de
-origem, identifica carro e pista, e monta a árvore certa.
+## The problem it solves
 
-## Como funciona
+A setup downloaded from Garage61, Discord or a forum arrives as
+`bmw_m4_gt3_spa_v3_HOTLAP_final(2).zip`. After 200 files you no longer know what
+is what. Setup Manager reads the name, the zip contents and the source folder,
+identifies car and track, and builds the right tree.
+
+## How it works
 
 ```
-Pasta de origem (bagunçada)
-        ↓  leitura de nome → zip → pasta (nessa prioridade)
-   DetectionEngine (tokens normalizados)
+Source folder (messy)
+        ↓  name → zip → folder (in that priority)
+   DetectionEngine (normalised tokens)
         ↓
-   catálogo versionado de carros e pistas
+   versioned catalogue of cars and tracks
         ↓
    FuzzyMatcher  →  AmbiguityResolver  →  AprendizadoAutomatico
         ↓
-Pasta organizada + quarentena _NAO_IDENTIFICADOS
+Organised folder + _NAO_IDENTIFICADOS quarantine
 ```
 
-## O que faz
+## What it does
 
-- **Motor de detecção por token normalizado** (`DetectionEngine.cs`), que
-  resolve abreviações, acentos e variações de nome
-- **Catálogo versionado** de carros e pistas, importável da instalação do
-  iRacing com um botão ("📥 Catálogo iRacing")
-- **Aprendizado automático**: quando você corrige uma identificação, ele lembra
-- **Resolução de ambiguidade**: quando dois carros batem, ele pergunta em vez
-  de adivinhar
-- **Quarentena** `_NAO_IDENTIFICADOS` para o que não deu para identificar
-- **Backup automático** antes de mexer em qualquer pasta (`BackupManager`)
-- **Histórico de operações**: o que foi movido, de onde, para onde
-- **Exportar para Discord** e **exportar não identificados** para revisão
-- **Leitor de `.sto`**: abre o setup e lê os metadados de dentro
-- Instalador Inno Setup próprio
+- **Normalised-token detection engine** (`DetectionEngine.cs`) that resolves
+  abbreviations, accents and name variations
+- **Versioned catalogue** of cars and tracks, importable from the iRacing
+  install with one button ("📥 Catálogo iRacing")
+- **Automatic learning**: when you correct an identification, it remembers
+- **Ambiguity resolution**: when two cars match, it asks instead of guessing
+- **`_NAO_IDENTIFICADOS` quarantine** for whatever could not be identified
+- **Automatic backup** before touching any folder (`BackupManager`)
+- **Operation history**: what was moved, from where, to where
+- **Discord export** and **unidentified export** for review
+- **`.sto` reader**: opens the setup and reads the metadata inside
+- Its own Inno Setup installer
 
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64
 - [.NET 8 Desktop Runtime](https://dotnet.microsoft.com/download)
-- iRacing instalado (para importar o catálogo)
+- iRacing installed (to import the catalogue)
 
-## Compilar
+## Build
 
 ```bash
 dotnet build SinisterSetupManager/SinisterSetupManager.csproj -c Release
 ```
 
-O `build.cmd` faz o publish; `SinisterSetupManager.iss` gera o instalador.
+`build.cmd` handles publish; `SinisterSetupManager.iss` builds the installer.
 
-## Estrutura
+## Structure
 
 ```
 SinisterSetupManager/
-├── SinisterSetupManager.csproj   versão 1.17.0
-├── Form1.cs / Designer.cs        janela principal
-├── DetectionEngine.cs            motor de detecção por token
-├── DetectionCatalog.cs           catálogo versionado
-├── DetectionLogger.cs            log do que foi detectado
-├── SetupScanner.cs               varredura das pastas
-├── SetupOrganizador.cs           move os arquivos
-├── SetupItem.cs                  modelo de um setup
-├── ArchiveProcessor.cs           lê zip e extrai informações
-├── LeitorSetupSto.cs             lê o formato .sto
-├── FuzzyMatcher.cs               comparação aproximada
-├── NomeVariations.cs             variações de nome
-├── NormalizadorPastas.cs         nomes de pasta consistentes
-├── AmbiguityResolver.cs          quando dois candidatos empatam
-├── AprendizadoAutomatico.cs      memória das correções
+├── SinisterSetupManager.csproj   version 1.17.0
+├── Form1.cs / Designer.cs        main window
+├── DetectionEngine.cs            token detection engine
+├── DetectionCatalog.cs           versioned catalogue
+├── DetectionLogger.cs            log of what was detected
+├── SetupScanner.cs               folder scanning
+├── SetupOrganizador.cs           moves the files
+├── SetupItem.cs                  a setup model
+├── ArchiveProcessor.cs           reads zip and extracts information
+├── LeitorSetupSto.cs             reads the .sto format
+├── FuzzyMatcher.cs               approximate matching
+├── NomeVariations.cs             name variations
+├── NormalizadorPastas.cs         consistent folder names
+├── AmbiguityResolver.cs          when two candidates tie
+├── AprendizadoAutomatico.cs      memory of corrections
 ├── BackupDetector.cs / BackupManager.cs
-├── OperacaoHistorico.cs          histórico de movimentações
-├── OrganizacaoPreset.cs          presets de organização
-├── ConfiguracaoUsuario.cs        preferências
-├── IRacingCalendar.cs            calendário de temporadas
-├── ExportadorDiscord.cs          exportação para o Discord
+├── OperacaoHistorico.cs          movement history
+├── OrganizacaoPreset.cs          organisation presets
+├── ConfiguracaoUsuario.cs        preferences
+├── IRacingCalendar.cs            season calendar
+├── ExportadorDiscord.cs          Discord export
 ├── ExportadorNaoIdentificados.cs
-└── FormCadastroManual.cs         cadastro à mão quando falha
+└── FormCadastroManual.cs         manual entry when detection fails
 ```
 
-## Histórico de correções
+## Change history
 
-Veja [MUDANCAS.md](MUDANCAS.md) — lá está documentada a reescrita do motor de
-detecção e as cinco causas do problema de pastas erradas (o famoso
+See [MUDANCAS.md](MUDANCAS.md) (in Portuguese) — it documents the detection
+engine rewrite and the five causes of the wrong-folder problem (the infamous
 `bmw/circuit/`).
 
-## Licença
+## License
 
 MIT.

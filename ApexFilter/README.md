@@ -1,93 +1,97 @@
 # ApexFilter (Sinister Filter)
 
-Filtro de resposta para volantes de corrida no Windows. Lê o controle pelo
-XInput, aplica curvas de resposta e deadzone ajustáveis, e envia o resultado
-como um joystick virtual do vJoy — que é o que o jogo enxerga.
+[🇧🇷 Português](README.pt-BR.md) · **🇬🇧 English**
 
-Feito para o iRacing, mas funciona com qualquer jogo que aceite DirectInput/XInput.
+Steering response filter for racing wheels on Windows. It reads the wheel
+through XInput, applies adjustable response curves and deadzone, and sends the
+result to a virtual vJoy joystick — which is what the game actually sees.
 
-## Por que existe
+Built for iRacing, but works with any game that accepts DirectInput/XInput.
 
-Volantes com curso curto (G29, G920, T150) ficam nervosos no centro e lentos
-nas pontas. O ApexFilter deixa você desenhar a curva de cada eixo
-separadamente — direção, freio e acelerador — e ver o resultado no gráfico
-antes de sentir no jogo.
+## Why it exists
 
-## O que faz
+Wheels with a short travel (G29, G920, T150) feel twitchy near the centre and
+slow at the edges. ApexFilter lets you draw the curve for each axis separately —
+steering, brake and throttle — and see the result on a live graph before you
+feel it in the car.
 
-- **Curva por eixo**: direção, freio e acelerador, cada um com expoente próprio
-- **Saturação opcional**: corta o topo do curso sem perder resolução no meio
-- **Deadzone e suavização (EMA)**: reduz o tremor do stick pequeno
-- **Limitador de velocidade de giro**: ms mínimos para ir de centro a batente
-- **Preview ao vivo**: o gráfico desenha a mesma função que roda em tempo real,
-  com um marcador mostrando onde o volante está agora
-- **Modo ativo/pausado**: alterna o filtro sem fechar o app
-- **Auto-save com debounce**: mexeu no slider, gravou — sem botão de salvar
-- **Reconexão do vJoy**: solta e readquire o dispositivo sem reiniciar
-- **Instância única**: um mutex impede duas cópias brigando pelo mesmo idVjoy
-- **Bandeja do sistema**: o app minimiza e continua rodando
+## What it does
 
-## Como funciona por dentro
+- **Per-axis curve**: steering, brake and throttle, each with its own exponent
+- **Optional saturation**: trims the top of the travel without losing
+  resolution in the middle
+- **Deadzone and smoothing (EMA)**: kills the jitter of a small stick
+- **Rotation speed limiter**: minimum milliseconds from centre to full lock
+- **Live preview**: the graph draws the same function that runs in real time,
+  with a marker showing where the wheel is right now
+- **Active/paused mode**: toggles the filter without closing the app
+- **Debounced auto-save**: move a slider, it is saved — no save button
+- **vJoy reconnection**: releases and reacquires the device without a restart
+- **Single instance**: a mutex stops two copies fighting over the same vJoy id
+- **System tray**: the app minimises and keeps running
+
+## How it works inside
 
 ```
-Controle físico (XInput)
-        ↓  varre os 4 slots, não trava no 0
-    AplicarCurva(expoente, deadzone, saturação)
+Physical wheel (XInput)
+        ↓  scans all 4 slots, never sticks to slot 0
+    ApplyCurve(exponent, deadzone, saturation)
         ↓
-    Suavização EMA + limitador de velocidade
+    EMA smoothing + speed limiter
         ↓
-    vJoy (joystick virtual)
+    vJoy (virtual joystick)
         ↓
       iRacing
 ```
 
-Os gatilhos (LT/RT) são tratados de forma independente: acelerador e freio
-podem estar acionados ao mesmo tempo e nenhum anula o outro.
+The triggers (LT/RT) are handled independently: throttle and brake can be
+pressed at the same time and neither cancels the other.
 
-## Requisitos
+## Requirements
 
 - Windows 10/11 x64
 - [.NET 10 Desktop Runtime](https://dotnet.microsoft.com/download)
-- [vJoy](https://sourceforge.net/projects/vjoystick/) instalado — o app usa
-  `vJoyInterfaceWrap.dll` de `C:\Program Files\vJoy\x64\`
-- Um volante reconhecido pelo XInput
+- [vJoy](https://sourceforge.net/projects/vjoystick/) installed — the app uses
+  `vJoyInterfaceWrap.dll` from `C:\Program Files\vJoy\x64\`
+- A wheel recognised by XInput
 
-## Compilar
+## Build
 
 ```bash
 dotnet build ApexFilter/ApexFilter.csproj -c Release
 ```
 
-O instalador é gerado com Inno Setup a partir de `ApexFilter/ApexFilter.iss`
-(produto: "Sinister Filter", publisher: Sinister Race Team).
+The installer is generated with Inno Setup from `ApexFilter/ApexFilter.iss`
+(product: "Sinister Filter", publisher: Sinister Race Team).
 
-## Configuração
+## Configuration
 
-O app grava um JSON com os valores de cada eixo. Config antiga sem os campos
-novos (deadzone, suavização, velocidade máxima) cai nos padrões — não quebra.
+The app writes a JSON file with the value of each axis. An older config without
+the newer fields (deadzone, smoothing, max speed) falls back to the defaults —
+it will not break.
 
-| Campo | Padrão | O que é |
+| Field | Default | Meaning |
 |---|---|---|
-| `CurvaDirecao` | 3.0 | expoente da direção |
-| `SatDirecao` | 0.85 | saturação da direção |
-| `CurvaFreio` | 2.0 | expoente do freio |
-| `CurvaAcel` | 2.0 | expoente do acelerador |
-| `Deadzone` | 0.0 | zona morta |
-| `Suavizacao` | 0.2 | fator do EMA |
-| `VelocidadeMaxMs` | 120 | ms para giro completo; 0 = sem limite |
+| `CurvaDirecao` | 3.0 | steering exponent |
+| `SatDirecao` | 0.85 | steering saturation |
+| `CurvaFreio` | 2.0 | brake exponent |
+| `CurvaAcel` | 2.0 | throttle exponent |
+| `Deadzone` | 0.0 | dead zone |
+| `Suavizacao` | 0.2 | EMA factor |
+| `VelocidadeMaxMs` | 120 | ms for full travel; 0 = unlimited |
 
-## Estrutura
+## Structure
 
 ```
 ApexFilter/
-├── ApexFilter.csproj      projeto WinForms, net10.0-windows
-├── Program.cs             entrada + mutex de instância única
-├── ApexForm.cs            UI, curvas, loop de leitura, vJoy
-├── ApexFilter.iss         instalador Inno Setup
-├── vJoyInterface.dll      SDK do vJoy
-└── Resources/AppIcon/     ícone
+├── ApexFilter.csproj      WinForms project, net10.0-windows
+├── Program.cs             entry point + single-instance mutex
+├── ApexForm.cs            UI, curves, input loop, vJoy
+├── ApexFilter.iss         Inno Setup installer
+├── vJoyInterface.dll      vJoy SDK
+└── Resources/AppIcon/     icon
 ```
 
-## Licença
+## License
 
 MIT.
